@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Folio</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Folio">
+<meta name="theme-color" content="#14213D">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzE0MjEzRCIvPjxwYXRoIGQ9Ik05NiAxNjhhMjQgMjQgMCAwIDEgMjQtMjRoODJsMzQgMzhoMTU2YTI0IDI0IDAgMCAxIDI0IDI0djI2SDk2eiIgZmlsbD0iI0U1Qjc3QSIvPjxwYXRoIGQ9Ik05NiAyMTRhMjQgMjQgMCAwIDEgMjQtMjRoMjcyYTI0IDI0IDAgMCAxIDI0IDI0djE1MmEyNCAyNCAwIDAgMS0yNCAyNEgxMjBhMjQgMjQgMCAwIDEtMjQtMjR6IiBmaWxsPSIjRkZGRkZGIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjk0IiByPSI2MiIgZmlsbD0iI0ZDQTMxMSIvPjx0ZXh0IHg9IjI1NiIgeT0iMzIyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iODgiIGZpbGw9IiMxNDIxM0QiPiQ8L3RleHQ+PC9zdmc+">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg: #F4F6F8; --surface: #FFFFFF; --surface2: #E8ECF1; --line: #DDE3EA;
+  --fg: #101B2D; --muted: #566275;
+  --brand: #14213D; --on-brand: #FFFFFF; --tint: #E4E9F4; --link: #14213D;
+  --accent: #B35F00; --accent-bg: #FBEBD9; --coin: #FCA311;
+  --good: #17703F; --good-bg: #DDF1E5; --bad: #B42318; --bad-bg: #FBE3E0;
+  --shadow: 0 -8px 24px rgba(16, 27, 45, 0.14);
+  --display: "Space Grotesk", Inter, system-ui, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1220; --surface: #151E33; --surface2: #1C2742; --line: #26324D;
+    --fg: #E8ECF4; --muted: #9AA7BF;
+    --brand: #27407A; --on-brand: #FFFFFF; --tint: #1E2B4A; --link: #FFB340;
+    --accent: #FFB340; --accent-bg: #3A2A10; --coin: #FCA311;
+    --good: #6FDC9C; --good-bg: #12362A; --bad: #FF9A90; --bad-bg: #3B1B19;
+    --shadow: 0 -8px 24px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1220; --surface: #151E33; --surface2: #1C2742; --line: #26324D;
+  --fg: #E8ECF4; --muted: #9AA7BF;
+  --brand: #27407A; --on-brand: #FFFFFF; --tint: #1E2B4A; --link: #FFB340;
+  --accent: #FFB340; --accent-bg: #3A2A10; --coin: #FCA311;
+  --good: #6FDC9C; --good-bg: #12362A; --bad: #FF9A90; --bad-bg: #3B1B19;
+  --shadow: 0 -8px 24px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0; -webkit-text-size-adjust: 100%;
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--coin); outline-offset: 2px; }
+.wrap { max-width: 560px; margin: 0 auto; }
+#app { padding: 20px 0 110px; display: flex; flex-direction: column; gap: 16px; min-height: 100vh; }
+.eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.title { font-size: 30px; line-height: 1.1; font-weight: 700; }
+.h2 { font-size: 18px; font-weight: 600; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; }
+.row { display: flex; align-items: center; gap: 12px; }
+.between { justify-content: space-between; }
+.col { display: flex; flex-direction: column; gap: 10px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; min-width: 0; }
+.cardbtn { text-align: left; width: 100%; display: flex; flex-direction: column; gap: 6px; }
+.hero { background: var(--brand); color: var(--on-brand); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.hero .eyebrow { color: inherit; opacity: 0.85; }
+.hero h2 { font-size: 22px; line-height: 1.2; font-weight: 600; }
+.pill { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--tint); color: var(--link); white-space: nowrap; }
+.pill.acc { background: var(--accent-bg); color: var(--accent); }
+.pill.good { background: var(--good-bg); color: var(--good); }
+.hero .pill { background: rgba(255,255,255,0.18); color: inherit; }
+.btn { min-height: 48px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+.btn.primary { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+.btn.onhero { background: #FFFFFF; color: #14213D; border-color: #FFFFFF; }
+.btn.block { width: 100%; }
+.btn[disabled] { opacity: 0.5; cursor: default; }
+.iconbtn { width: 44px; height: 44px; margin-left: -10px; border: 0; background: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 500; }
+.chip.on { background: var(--brand); border-color: var(--brand); color: var(--on-brand); font-weight: 600; }
+.seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--surface2); border-radius: 14px; }
+.seg button { min-height: 40px; border: 0; border-radius: 10px; background: none; font-weight: 500; color: var(--muted); }
+.seg button.on { background: var(--surface); color: var(--fg); font-weight: 600; box-shadow: 0 1px 2px rgba(16,27,45,0.15); }
+.bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: 3px; background: var(--link); }
+.bar.thick { height: 8px; border-radius: 4px; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); }
+.dots i.on { background: var(--coin); border-color: var(--coin); }
+.stat { display: flex; flex-direction: column; gap: 2px; }
+.stat b { font-family: var(--display); font-size: 24px; font-weight: 700; line-height: 1.1; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); z-index: 20; }
+.nav .inner { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 max(0px, env(safe-area-inset-left, 0px)); }
+.nav button { min-height: 62px; border: 0; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: var(--muted); }
+.nav button.on { color: var(--link); font-weight: 600; }
+body.full .nav { display: none; }
+body.full #app { padding-bottom: 130px; }
+.foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; background: var(--bg); padding: 12px max(16px, env(safe-area-inset-left, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.foot .inner { max-width: 560px; margin: 0 auto; display: flex; gap: 10px; }
+.opt { display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 52px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; text-align: left; }
+.opt .k { width: 28px; height: 28px; flex: none; border-radius: 8px; background: var(--bg); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; color: var(--muted); }
+.opt .t { padding-top: 3px; flex: 1; min-width: 0; }
+.opt.ok { background: var(--good-bg); border: 2px solid var(--good); padding: 9px 13px; }
+.opt.ok .k { background: var(--good); color: #FFFFFF; }
+.opt.ko { background: var(--bad-bg); border: 2px solid var(--bad); padding: 9px 13px; }
+.opt.ko .k { background: var(--bad); color: #FFFFFF; }
+.opt.sel { border: 2px solid var(--link); padding: 9px 13px; }
+.tfrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tfbtn { min-height: 76px; border-radius: 18px; border: 0; font-family: var(--display); font-weight: 700; font-size: 24px; color: #FFFFFF; }
+.tfbtn.v { background: #17703F; } .tfbtn.f { background: #B42318; }
+.tfbtn.flash { outline: 4px solid var(--coin); }
+.note { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; display: flex; flex-direction: column; gap: 4px; }
+.note .eyebrow { color: var(--accent); }
+.read p, .read li { font-size: 16px; line-height: 1.6; }
+.read ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.read .ch { display: flex; flex-direction: column; gap: 10px; }
+.gw { background: var(--tint); color: var(--link); font-weight: 600; border-radius: 4px; padding: 0 3px; cursor: pointer; }
+.gw i { display: inline-flex; width: 16px; height: 16px; margin-left: 3px; border-radius: 50%; background: var(--link); color: var(--surface); align-items: center; justify-content: center; font-size: 11px; font-weight: 700; font-style: normal; vertical-align: 1px; }
+.sheetbg { position: fixed; inset: 0; background: rgba(8, 14, 28, 0.5); z-index: 40; display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-width: 560px; max-height: 85vh; overflow-y: auto; background: var(--surface); border-radius: 24px 24px 0 0; box-shadow: var(--shadow); padding: 12px 20px calc(24px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 14px; }
+.sheet .grab { align-self: center; width: 40px; height: 4px; border-radius: 2px; background: var(--line); }
+.lang { display: flex; gap: 12px; align-items: baseline; }
+.lang b { width: 28px; flex: none; font-size: 12px; color: var(--muted); }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.input { width: 100%; height: 52px; padding: 0 14px; font-size: 17px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; font-variant-numeric: tabular-nums; }
+textarea.input { height: auto; padding: 10px 14px; font-size: 15px; resize: none; }
+.input:focus { border-color: var(--link); }
+.result { background: var(--brand); color: var(--on-brand); border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.result .big { font-family: var(--display); font-size: 34px; line-height: 1.1; font-weight: 700; }
+.result .cell { background: rgba(255,255,255,0.16); border-radius: 12px; padding: 10px 12px; }
+.result .cell b { display: block; font-family: var(--display); font-size: 22px; }
+.keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.key { min-height: 56px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.key.op { background: var(--tint); color: var(--link); }
+.key.eq { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+.disp { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; text-align: right; min-height: 96px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+.disp .e { color: var(--muted); font-size: 16px; min-height: 22px; word-break: break-all; }
+.disp .r { font-family: var(--display); font-size: 36px; font-weight: 700; word-break: break-all; }
+.bars { height: 100px; display: flex; align-items: flex-end; gap: 10px; border-bottom: 1px solid var(--line); }
+.bars i { flex: 1; background: var(--link); opacity: 0.85; border-radius: 4px 4px 0 0; min-height: 3px; }
+.bars i.today { background: var(--coin); opacity: 1; }
+.days { display: flex; gap: 10px; font-size: 11px; color: var(--muted); text-align: center; }
+.days span { flex: 1; }
+.timer { font-family: var(--display); font-weight: 700; font-variant-numeric: tabular-nums; }
+.bigtimer { font-size: 88px; line-height: 1; color: var(--accent); text-align: center; }
+.empty { text-align: center; color: var(--muted); padding: 24px 0; }
+.toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 14px; z-index: 60; max-width: 90%; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (max-width: 380px) { .title { font-size: 26px; } .bigtimer { font-size: 72px; } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap"><main id="app" aria-live="polite"></main></div>
+<nav class="nav" id="tabs" aria-label="Navigation principale"><div class="inner"></div></nav>
+<div id="sheetroot"></div>
+<div id="toastroot" aria-live="polite"></div>
+
+<script>
+window.FOLIO = window.FOLIO || {};
+FOLIO.modules = [
+  { id: "dev", n: "Développement des affaires", s: "Prospection, négociation, partenariats, export" },
+  { id: "strat", n: "Stratégie commerciale", s: "Segmentation, offre, prix, démarche" },
+  { id: "marche", n: "Études de marché", s: "Étude, concurrence, intelligence économique" },
+  { id: "fin", n: "Finance entrepreneuriale", s: "Modèle économique, analyse financière, projets" }
+];
+
+// k: "univ" = synthèse de cours universitaire, "terrain" = pratique professionnelle courante
+FOLIO.lessons = [
+{ id: "l1", m: "dev", k: "univ", t: "Le cycle de développement d'affaires", min: 5,
+  ch: [
+    { h: "Un processus, pas un coup de chance",
+      p: ["Le développement des affaires consiste à créer de nouvelles sources de revenus : nouveaux clients, nouveaux marchés, nouveaux partenaires. Il suit un cycle répétable, avec un indicateur à chaque étape."],
+      ul: ["Identifier des cibles pertinentes", "Qualifier les prospects", "Contacter", "Proposer une offre", "Négocier et conclure", "Fidéliser"],
+      ex: "Le pipeline est la liste de toutes les opportunités, classées par étape. Il permet de voir où les affaires s'arrêtent." },
+    { h: "Qualifier avec BANT",
+      p: ["Un prospect non qualifié coûte du temps et fausse les prévisions de vente. La méthode BANT pose quatre questions avant toute proposition chiffrée."],
+      ul: ["Budget : peut-il payer ce prix ?", "Autorité : qui signe la commande ?", "Besoin : quel problème résout-on ?", "Délai (timeline) : quand doit-il décider ?"],
+      ex: "Un grossiste de Lomé veut importer des presses à briques. Le besoin et le délai sont clairs, mais son associé valide le budget. La prochaine action est d'obtenir ce rendez-vous. Un critère manquant ne tue pas l'affaire : il décide de la prochaine action." },
+    { h: "Mesurer l'entonnoir",
+      p: ["Le taux de conversion est le passage d'une étape à la suivante. Exemple : 100 contacts, 30 réponses, 10 rendez-vous, 3 propositions, 1 vente. La conversion globale est de 1 %.", "Pour doubler les ventes, on améliore d'abord l'étape la plus faible, avant de multiplier les contacts."] }
+  ],
+  key: ["Le développement d'affaires est un cycle mesurable.", "BANT : Budget, Autorité, Besoin, Délai.", "On corrige l'étape la plus faible de l'entonnoir en premier."] },
+
+{ id: "l2", m: "dev", k: "terrain", t: "Prospection téléphonique : méthode et erreurs fréquentes", min: 6,
+  ch: [
+    { h: "Préparer l'appel",
+      ul: ["Un seul objectif : obtenir un rendez-vous, pas conclure la vente.", "Une liste qualifiée, avec le nom du bon interlocuteur.", "Deux minutes de recherche sur l'entreprise avant d'appeler."] },
+    { h: "Les 30 premières secondes",
+      p: ["Un script simple tient en quatre temps : accroche, raison de l'appel, bénéfice, question."],
+      ex: "« Bonjour M. Rossi, je suis [nom]. Je vous appelle parce que vous importez des machines d'emballage. Nous aidons des fabricants africains à livrer des importateurs européens. Auriez-vous 15 minutes jeudi pour voir si cela peut vous intéresser ? »" },
+    { h: "Traiter les objections",
+      p: ["Une objection est souvent une demande d'information ou de réassurance. Méthode : écouter, reformuler, répondre, proposer la suite."],
+      ul: ["« Je n'ai pas le temps » : proposer un créneau précis plus tard.", "« Envoyez-moi un mail » : demander ce qui l'intéresse, puis fixer un moment de rappel.", "« Nous avons déjà un fournisseur » : explorer ce qui pourrait être amélioré."] },
+    { h: "Erreurs fréquentes",
+      ul: ["Un discours trop long.", "Parler du produit avant d'avoir compris le besoin.", "Ne pas fixer la prochaine étape.", "Abandonner après un seul appel : prévoir plusieurs relances espacées.", "Ne rien noter après l'appel."],
+      p: ["Indicateurs utiles : nombre d'appels par jour, taux de contact, taux de rendez-vous obtenus."] }
+  ],
+  key: ["Le but de l'appel est le rendez-vous.", "Accroche, raison, bénéfice, question.", "Toujours terminer par une prochaine étape datée."] },
+
+{ id: "l3", m: "dev", k: "univ", t: "La négociation raisonnée", min: 6,
+  ch: [
+    { h: "Quatre principes",
+      p: ["La méthode de négociation raisonnée, issue des travaux de Harvard (Fisher et Ury), cherche un accord durable plutôt qu'un bras de fer."],
+      ul: ["Séparer les personnes du problème.", "Se concentrer sur les intérêts, pas sur les positions.", "Inventer des options à bénéfice mutuel.", "Utiliser des critères objectifs (prix du marché, normes, barèmes)."] },
+    { h: "Position ou intérêt ?",
+      p: ["La position est ce que l'autre demande. L'intérêt est la raison pour laquelle il le demande."],
+      ex: "Un acheteur réclame 10 % de remise (position). Son intérêt est de protéger sa marge de revente. Options : une remise de volume, un paiement anticipé contre un meilleur prix, ou une exclusivité sur son territoire." },
+    { h: "Préparer : prix d'ouverture, objectif, limite",
+      p: ["Avant de négocier, on fixe trois repères : le premier prix annoncé, le résultat visé et la limite en dessous de laquelle on s'arrête.", "La MESORE (en anglais BATNA) est la meilleure solution de rechange si l'accord échoue. Plus elle est solide, plus la position de négociation est forte."] },
+    { h: "Concéder avec méthode",
+      ul: ["Ne jamais concéder sans contrepartie.", "Concéder de moins en moins, pour signaler une limite proche.", "Noter chaque échange : « si vous faites X, je peux faire Y »."] }
+  ],
+  key: ["Intérêts avant positions.", "Toute concession a une contrepartie.", "Connaître sa MESORE avant de s'asseoir."] },
+
+{ id: "l4", m: "dev", k: "terrain", t: "Partenariats et premier contact export", min: 6,
+  ch: [
+    { h: "Choisir le bon partenaire",
+      ul: ["Complémentarité : il apporte ce qui vous manque.", "Accès au marché ou aux clients visés.", "Solidité financière et réputation.", "Objectifs et valeurs alignés."],
+      p: ["On les trouve par les salons, les chambres de commerce, les annuaires professionnels et les recommandations."] },
+    { h: "Vérifier avant de s'engager",
+      p: ["Une due diligence légère évite les mauvaises surprises."],
+      ul: ["Existence légale : registre du commerce de son pays.", "Références : clients ou fournisseurs que l'on peut appeler.", "Un échange en visioconférence, ou une visite.", "Une première commande test avant les gros volumes."] },
+    { h: "Les Incoterms en bref",
+      p: ["Les Incoterms (édités par la Chambre de commerce internationale, version 2020) répartissent coûts, risques et formalités entre vendeur et acheteur."],
+      ul: ["EXW : l'acheteur assume presque tout, dès les locaux du vendeur.", "FOB : le vendeur charge la marchandise sur le navire ; les risques passent à l'acheteur à bord.", "CIF : le vendeur paie transport et assurance jusqu'au port d'arrivée, mais les risques passent à l'embarquement.", "DAP : livraison au lieu convenu, sans déchargement ; l'acheteur dédouane à l'import.", "DDP : le vendeur assume tout, droits d'importation compris."] },
+    { h: "Sécuriser le paiement",
+      p: ["Avec un acheteur inconnu, du plus protecteur au moins protecteur pour le vendeur : paiement anticipé, crédit documentaire, remise documentaire, paiement à terme."] }
+  ],
+  key: ["Vérifier l'existence légale et les références.", "Les Incoterms fixent qui paie quoi et qui porte le risque.", "Un acheteur inconnu justifie un paiement sécurisé."] },
+
+{ id: "l5", m: "strat", k: "univ", t: "Segmentation, ciblage, positionnement", min: 5,
+  ch: [
+    { h: "Segmenter",
+      p: ["Segmenter, c'est découper le marché en groupes de clients qui réagissent de la même façon à une offre. Un bon segment est mesurable, accessible, assez large pour être rentable et différent des autres."],
+      ul: ["Particuliers : âge, revenu, localisation, comportement d'usage.", "Entreprises (B2B) : secteur, taille, pays, besoin, maturité."] },
+    { h: "Cibler",
+      p: ["Trois stratégies de ciblage existent."],
+      ul: ["Indifférencié : une seule offre pour tous.", "Différencié : une offre adaptée à chaque segment.", "Concentré : un seul segment, une niche."],
+      ex: "Pour une structure qui démarre, la stratégie concentrée est souvent la plus réaliste : peu de ressources, un segment bien servi." },
+    { h: "Positionner",
+      p: ["Le positionnement est la place que l'offre occupe dans l'esprit du client, par rapport aux alternatives. Il se formule en une phrase."],
+      ex: "Pour [cible], [offre] est [catégorie] qui [bénéfice principal], contrairement à [alternative], parce que [preuve]." }
+  ],
+  key: ["Segmenter, puis choisir, puis se démarquer.", "Une niche bien servie vaut mieux qu'un marché mal couvert.", "Le positionnement tient en une phrase."] },
+
+{ id: "l6", m: "strat", k: "univ", t: "Proposition de valeur, offre et prix", min: 6,
+  ch: [
+    { h: "La proposition de valeur",
+      p: ["Elle répond à une question : pourquoi le client vous choisirait-il plutôt qu'une alternative ? Le Value Proposition Canvas met face à face deux profils."],
+      ul: ["Profil client : tâches à accomplir, frustrations, gains attendus.", "Offre : produits et services, soulagements des frustrations, créateurs de gains."] },
+    { h: "Le mix marketing",
+      p: ["Les 4P : Produit, Prix, Place (distribution), Promotion. Pour les services, on ajoute 3 P : Personnes, Processus, Preuves physiques (ce qui rend le service visible et rassurant)."] },
+    { h: "Fixer le prix : trois approches",
+      ul: ["Coût majoré : prix de revient plus une marge.", "Alignement sur la concurrence.", "Valeur perçue : on fixe le prix selon ce que le client gagne."],
+      p: ["Le prix de revient est le plancher : en dessous, on perd de l'argent. La valeur perçue est le plafond."],
+      ex: "Prix de revient : 1 200 000 FCFA. Taux de marge de 30 % : prix de vente 1 560 000 FCFA. Marge brute : 360 000 FCFA. Taux de marque : 360 000 ÷ 1 560 000 = 23,1 %." }
+  ],
+  key: ["Le client achète un gain, pas une liste de caractéristiques.", "Taux de marge sur le coût, taux de marque sur le prix de vente.", "Plancher : coût. Plafond : valeur perçue."] },
+
+{ id: "l7", m: "strat", k: "terrain", t: "Structurer une démarche commerciale en 30 jours", min: 6,
+  ch: [
+    { h: "Semaine 1 : clarifier",
+      ul: ["Décrire l'offre en une seule phrase.", "Définir l'ICP, le profil du client idéal : secteur, taille, pays, décideur.", "Lister 50 entreprises correspondant à cet ICP."] },
+    { h: "Semaine 2 : s'équiper",
+      ul: ["Un script d'appel et un modèle d'e-mail courts.", "Un suivi simple dans un tableur, qui joue le rôle de CRM.", "Une page de présentation d'une page, avec preuves et références."] },
+    { h: "Semaine 3 : prospecter chaque jour",
+      p: ["Un volume fixe chaque jour vaut mieux que de grosses sessions occasionnelles. On teste un seul message à la fois : sinon, impossible de savoir ce qui a fonctionné."] },
+    { h: "Semaine 4 : analyser et ajuster",
+      ul: ["Mesurer le taux de réponse, de rendez-vous et de propositions.", "Garder ce qui marche, changer l'étape la plus faible.", "Programmer les relances des prospects chauds."],
+      p: ["KPI hebdomadaires : contacts effectués, rendez-vous obtenus, propositions envoyées."] }
+  ],
+  key: ["Offre en une phrase, client idéal en une ligne.", "Un message testé à la fois.", "On analyse l'entonnoir chaque semaine."] },
+
+{ id: "l8", m: "marche", k: "univ", t: "La démarche d'une étude de marché", min: 6,
+  ch: [
+    { h: "Cinq étapes",
+      ul: ["Définir le problème de décision et les questions.", "Rassembler les données secondaires (déjà publiées).", "Collecter des données primaires si nécessaire.", "Choisir l'échantillon et analyser.", "Formuler des recommandations."] },
+    { h: "Qualitatif ou quantitatif",
+      p: ["Le qualitatif (entretiens, groupes de discussion) explore les motivations avec peu de personnes. Le quantitatif (questionnaire) mesure et chiffre sur un grand nombre.", "Un échantillon est représentatif lorsqu'il reflète la population ciblée. Sinon, les résultats sont biaisés."] },
+    { h: "TAM, SAM, SOM",
+      ul: ["TAM : le marché total pour ce type de produit.", "SAM : la part que l'offre et la zone permettent de servir.", "SOM : la part réaliste que l'on peut capter."],
+      p: ["Le SOM est toujours plus petit que le SAM, lui-même plus petit que le TAM."] },
+    { h: "Estimer : approche bottom-up",
+      p: ["On part du nombre de clients atteignables et du panier annuel, au lieu de prendre un pourcentage d'un grand chiffre."],
+      ex: "500 boulangeries atteignables × 2 000 000 FCFA d'achat annuel = SAM de 1 milliard de FCFA par an. Si l'on vise 5 % de ces clients la première année, le SOM est de 50 millions de FCFA." }
+  ],
+  key: ["Commencer par la décision à prendre.", "Données secondaires d'abord, primaires ensuite.", "Estimer par le bas : clients × panier."] },
+
+{ id: "l9", m: "marche", k: "univ", t: "Analyser la concurrence", min: 5,
+  ch: [
+    { h: "Qui sont les concurrents ?",
+      ul: ["Directs : même offre, même client.", "Indirects : même besoin, autre solution.", "Substituts : une solution différente qui peut remplacer la vôtre."] },
+    { h: "Les cinq forces de Porter",
+      ul: ["Rivalité entre concurrents existants.", "Menace des nouveaux entrants (barrières à l'entrée).", "Menace des produits de substitution.", "Pouvoir de négociation des clients.", "Pouvoir de négociation des fournisseurs."],
+      p: ["Plus ces forces sont fortes, moins le secteur est rentable."] },
+    { h: "SWOT",
+      p: ["Forces et faiblesses sont internes à l'entreprise. Opportunités et menaces viennent de l'extérieur. Un SWOT n'a de valeur que s'il débouche sur des actions."] },
+    { h: "Grille de benchmark",
+      p: ["On compare l'offre aux concurrents sur des critères pondérés : prix, délais, qualité, service, références. L'objectif est de trouver où se différencier, pas de tout copier."] }
+  ],
+  key: ["Penser aussi aux substituts.", "Cinq forces : rivalité, entrants, substituts, clients, fournisseurs.", "Un diagnostic sert à décider."] },
+
+{ id: "l10", m: "marche", k: "terrain", t: "Intelligence économique : sources et veille", min: 6,
+  ch: [
+    { h: "Le cycle du renseignement",
+      ul: ["Définir le besoin d'information.", "Collecter.", "Analyser.", "Diffuser.", "Décider, puis redéfinir le besoin."] },
+    { h: "Où chercher",
+      ul: ["Statistiques du commerce international : bases de l'ONU (Comtrade), Trade Map du Centre du commerce international, Eurostat.", "Registres des entreprises et sites des douanes.", "Salons professionnels, presse spécialisée, chambres de commerce.", "Sites des concurrents, annonces, réseaux professionnels, avis clients."] },
+    { h: "Fiabiliser",
+      ul: ["Croiser au moins deux sources indépendantes.", "Noter la source et la date de chaque donnée.", "Distinguer un fait mesuré, une estimation et une opinion."],
+      ex: "Deux sources donnent 1 200 et 700 importations de machines. Avant de conclure, on vérifie le périmètre : codes douaniers, année, machines neuves ou d'occasion." },
+    { h: "Éthique et veille",
+      p: ["On n'utilise que des sources légales : pas d'usurpation d'identité, respect des données personnelles. La veille consiste à surveiller régulièrement, avec des alertes, les informations utiles à ses décisions."] }
+  ],
+  key: ["Croiser les sources et dater les données.", "Fait, estimation, opinion : ne pas les mélanger.", "Rester dans la légalité et l'éthique."] },
+
+{ id: "l11", m: "fin", k: "univ", t: "Comprendre un modèle économique", min: 6,
+  ch: [
+    { h: "Le Business Model Canvas",
+      p: ["Le Business Model Canvas décrit une activité en neuf blocs."],
+      ul: ["Segments de clientèle", "Proposition de valeur", "Canaux", "Relation client", "Sources de revenus", "Ressources clés", "Activités clés", "Partenaires clés", "Structure de coûts"] },
+    { h: "Comment l'entreprise gagne de l'argent",
+      p: ["Les revenus peuvent venir d'une vente unique, d'un abonnement, d'une commission ou d'un service. Le plus important est la marge unitaire : ce qui reste d'une vente après son coût direct."] },
+    { h: "Les indicateurs unitaires",
+      ul: ["CAC : coût d'acquisition d'un client.", "LTV : valeur qu'un client rapporte sur toute sa durée de relation.", "Rapport LTV / CAC : plus il est élevé, plus la croissance est saine. Un repère souvent cité est 3."],
+      ex: "Un logiciel de gestion de stock vendu 15 000 FCFA par mois. Un client reste en moyenne 20 mois : LTV de 300 000 FCFA (sur le chiffre d'affaires). Si acquérir un client coûte 100 000 FCFA, LTV / CAC = 3." }
+  ],
+  key: ["Neuf blocs pour décrire une activité.", "La marge unitaire décide de la viabilité.", "LTV doit nettement dépasser CAC."] },
+
+{ id: "l12", m: "fin", k: "univ", t: "Analyse financière de base", min: 7,
+  ch: [
+    { h: "Le compte de résultat",
+      p: ["Il mesure la performance sur une période : chiffre d'affaires moins charges."],
+      ul: ["Marge brute : chiffre d'affaires moins coût d'achat des marchandises.", "Excédent brut d'exploitation (EBE, EBITDA en anglais) : avant amortissements, intérêts et impôts.", "Résultat net : ce qui reste après toutes les charges et l'impôt."] },
+    { h: "Le bilan",
+      p: ["Il photographie le patrimoine à une date. L'actif est ce que l'entreprise possède. Le passif est son financement : capitaux propres plus dettes. Actif = passif."] },
+    { h: "Résultat n'est pas trésorerie",
+      p: ["Une entreprise rentable peut manquer d'argent si ses clients paient tard ou si ses stocks sont élevés. Le besoin en fonds de roulement (BFR) mesure cet effet : stocks + créances clients − dettes fournisseurs."] },
+    { h: "Le seuil de rentabilité",
+      p: ["C'est le niveau d'activité où le résultat est nul : charges fixes ÷ marge sur coût variable (par unité ou en pourcentage)."],
+      ex: "Charges fixes : 600 000 FCFA par mois. Prix de vente : 50 000 FCFA. Coût variable : 30 000 FCFA. Marge unitaire : 20 000 FCFA. Seuil : 600 000 ÷ 20 000 = 30 unités par mois." }
+  ],
+  key: ["Résultat et trésorerie sont deux choses différentes.", "BFR = stocks + créances − dettes fournisseurs.", "Seuil = charges fixes ÷ marge unitaire."] },
+
+{ id: "l13", m: "fin", k: "terrain", t: "Évaluer un projet entrepreneurial", min: 6,
+  ch: [
+    { h: "Lire un projet avec méthode",
+      ul: ["Le problème et le client précis.", "Le marché et la concurrence.", "L'offre et le modèle de revenus.", "L'équipe et ses preuves.", "Les chiffres et leurs hypothèses."] },
+    { h: "Tester les chiffres",
+      ul: ["Écrire les hypothèses clés : prix, volumes, délais de paiement, coûts.", "Construire un plan de trésorerie sur 12 mois.", "Calculer trois scénarios : prudent, central, optimiste."] },
+    { h: "ROI, délai de récupération, VAN",
+      p: ["Le ROI = (gain − coût) ÷ coût. Le délai de récupération est le temps pour rembourser l'investissement. La VAN (valeur actuelle nette) additionne les flux futurs ramenés à aujourd'hui, moins l'investissement : positive, elle indique que le projet crée de la valeur au taux retenu."],
+      ex: "Investissement : 1 000 000 FCFA. Valeur finale : 1 250 000 FCFA. ROI = 250 000 ÷ 1 000 000 = 25 %." },
+    { h: "Signaux d'alerte et limites du rôle",
+      ul: ["Ventes prévues sans clients identifiés.", "Croissance irréaliste sans explication.", "Aucun plan de trésorerie."],
+      p: ["Un consultant analyse et structure : il ne promet pas de rendement. Le conseil en investissement et les domaines réglementés exigent des compétences et des autorisations appropriées."] }
+  ],
+  key: ["Toujours écrire et tester les hypothèses.", "Trois scénarios, un plan de trésorerie.", "Ne jamais promettre de rendement."] }
+];
+
+</script>
+<script>
+window.FOLIO = window.FOLIO || {};
+// QCM : [module, thème, question, [options], index bonne réponse, explication]
+FOLIO.qcm = [
+// ---- Développement des affaires
+["dev","Qualification","Que signifie le B de la méthode BANT ?",["Budget","Brochure","Bénéfice","Benchmark"],0,"BANT : Budget, Autorité, Besoin, Délai (Timeline)."],
+["dev","Qualification","Dans BANT, que désigne l'Autorité ?",["La personne qui décide ou signe","Un organisme de contrôle","Le chef de l'équipe commerciale","La réputation de l'entreprise"],0,"L'autorité est la personne qui peut valider la commande."],
+["dev","Prospection","Quel est l'objectif principal d'un premier appel de prospection B2B ?",["Conclure la vente immédiatement","Obtenir un rendez-vous","Envoyer tout le catalogue","Annoncer le prix le plus bas"],1,"On ne vend pas au premier appel : on cherche à obtenir un rendez-vous qualifié."],
+["dev","Entonnoir","100 contacts, 20 rendez-vous, 5 ventes. Quel est le taux de conversion global contact vers vente ?",["25 %","20 %","5 %","80 %"],2,"5 ventes sur 100 contacts : 5 %."],
+["dev","Entonnoir","Même série : 20 rendez-vous, 5 ventes. Quel est le taux de conversion rendez-vous vers vente ?",["5 %","25 %","20 %","75 %"],1,"5 ÷ 20 = 25 %."],
+["dev","Prospection","Un prospect répond : « Envoyez-moi un mail. » Quelle est la meilleure réaction ?",["Raccrocher poliment","Envoyer le catalogue sans rien demander","Demander ce qui l'intéresse et fixer un moment de rappel","Insister pour conclure tout de suite"],2,"On précise le besoin, puis on fixe une date de relance."],
+["dev","Négociation","Quel élément n'est PAS un principe de la négociation raisonnée ?",["Séparer les personnes du problème","Se concentrer sur les intérêts","Utiliser des critères objectifs","Imposer sa position dès le début"],3,"La méthode privilégie les intérêts et les options, pas l'imposition d'une position."],
+["dev","Négociation","La MESORE (BATNA) est…",["Le prix d'ouverture","La meilleure solution de rechange si l'accord échoue","Le dernier prix accepté","Une clause du contrat"],1,"C'est la meilleure option disponible sans accord : elle donne du poids à la négociation."],
+["dev","Négociation","Un acheteur dit : « Je veux 10 % de remise. » Il s'agit…",["D'un intérêt","D'une MESORE","D'une position","D'un critère objectif"],2,"La demande de remise est une position. L'intérêt peut être sa marge de revente."],
+["dev","Négociation","Quelle est la bonne pratique pour une concession ?",["La faire sans rien demander","La faire contre une contrepartie","La faire en dernier recours seulement","Ne jamais en faire"],1,"Toute concession s'échange : « si vous faites X, je peux faire Y »."],
+["dev","Export","Avec l'Incoterm EXW, qui assume l'essentiel du transport et des risques ?",["Le vendeur, jusqu'au pays de l'acheteur","L'acheteur, dès les locaux du vendeur","Le transporteur","La banque"],1,"EXW : le vendeur met la marchandise à disposition chez lui, tout le reste est à la charge de l'acheteur."],
+["dev","Export","Avec l'Incoterm DDP, le vendeur assume…",["Seulement le chargement","Le transport jusqu'au port de départ","Tout, droits d'importation compris","Rien après la facture"],2,"DDP : livraison dédouanée à destination, droits et taxes d'import inclus."],
+["dev","Export","Avec CIF, à quel moment les risques passent-ils à l'acheteur ?",["À la livraison chez l'acheteur","Au chargement sur le navire au port d'embarquement","À la signature du contrat","Au paiement final"],1,"En CIF, le vendeur paie transport et assurance, mais le risque passe à l'embarquement."],
+["dev","Export","Qui publie les Incoterms ?",["L'Organisation mondiale du commerce","La Chambre de commerce internationale (ICC)","Les douanes de chaque pays","La Banque mondiale"],1,"Les Incoterms sont publiés par l'ICC. La version en vigueur est celle de 2020."],
+["dev","Export","Avec un nouvel acheteur étranger inconnu, quelle option protège le mieux le vendeur contre l'impayé ?",["Livrer puis facturer à 90 jours","Le crédit documentaire","Une promesse orale","Un chèque non vérifié"],1,"Le crédit documentaire fait intervenir une banque qui paie sur présentation des documents conformes."],
+["dev","Partenariats","Quelle est la première vérification d'une due diligence légère sur un partenaire étranger ?",["Son nombre d'abonnés","L'existence légale de l'entreprise","La couleur de son logo","Son chiffre d'affaires annoncé oralement"],1,"On vérifie d'abord l'immatriculation dans le registre du commerce de son pays."],
+["dev","Partenariats","Quel critère est essentiel pour choisir un partenaire ?",["La complémentarité et l'alignement des objectifs","La proximité géographique uniquement","Le prix le plus bas","L'ancienneté du site web"],0,"Un bon partenaire apporte ce qui manque et vise le même résultat."],
+["dev","Entonnoir","Que mesure le pipeline commercial ?",["Les dépenses publicitaires","Les opportunités à chaque étape de la vente","Le stock disponible","Le salaire des commerciaux"],1,"Le pipeline liste les opportunités selon leur étape, pour prévoir et corriger."],
+["dev","Prospection","Quelle est une erreur fréquente lors d'un appel à froid ?",["Écouter le besoin","Parler du produit avant d'avoir compris le besoin","Fixer la prochaine étape","Noter l'appel après coup"],1,"Présenter le produit trop tôt ferme la discussion : on commence par comprendre."],
+["dev","Fidélisation","En règle générale, qu'est-ce qui coûte le plus cher ?",["Fidéliser un client existant","Acquérir un nouveau client","Les deux coûtent pareil","Envoyer un e-mail"],1,"Acquérir un nouveau client coûte généralement plus que fidéliser un client existant."],
+
+// ---- Stratégie commerciale
+["strat","STP","Que signifie STP en marketing ?",["Stock, Transport, Prix","Segmentation, Ciblage, Positionnement","Stratégie, Test, Production","Service, Technique, Promotion"],1,"STP : Segmentation, Ciblage (targeting), Positionnement."],
+["strat","STP","Un bon segment doit être…",["Mesurable, accessible et assez large pour être rentable","Le plus petit possible","Identique aux autres segments","Impossible à atteindre par un canal"],0,"Ces critères rendent le segment exploitable commercialement."],
+["strat","STP","Que signifie une stratégie de ciblage concentrée ?",["Servir tous les segments avec la même offre","Une offre pour chaque segment","Se concentrer sur un seul segment, une niche","Ne pas cibler"],2,"La stratégie concentrée vise une niche, avec peu de ressources."],
+["strat","STP","Quels critères conviennent à la segmentation B2B ?",["Secteur d'activité et taille de l'entreprise","Couleur préférée","Âge du dirigeant seulement","Signe astrologique"],0,"En B2B on segmente par secteur, taille, pays, besoin."],
+["strat","STP","Le positionnement est…",["Le prix le plus bas","La place qu'occupe l'offre dans l'esprit du client face aux concurrents","L'adresse du siège","La liste des produits"],1,"C'est une perception du client, comparée aux alternatives."],
+["strat","Offre et prix","La proposition de valeur répond à la question…",["Combien coûte l'entreprise ?","Pourquoi le client vous choisirait-il plutôt qu'une alternative ?","Où sont les bureaux ?","Qui sont les actionnaires ?"],1,"Elle explique le bénéfice distinctif pour le client."],
+["strat","Offre et prix","Le profil client du Value Proposition Canvas comprend…",["Tâches à accomplir, frustrations, gains","Ventes, stocks, dettes","Prix, délais, remises","Actif, passif, capitaux"],0,"Tâches à accomplir (jobs), frustrations (pains) et gains (gains)."],
+["strat","Offre et prix","Que sont les 4P du mix marketing ?",["Produit, Prix, Place, Promotion","Personnel, Plan, Profit, Prospection","Production, Paiement, Prix, Pays","Projet, Partenaire, Pipeline, Performance"],0,"Produit, Prix, Place (distribution) et Promotion."],
+["strat","Offre et prix","Quels P s'ajoutent pour les services (7P) ?",["Personnes, Processus, Preuves physiques","Profit, Perte, Provision","Plan, Planning, Prévision","Presse, Publicité, Parrainage"],0,"Les services ajoutent les personnes, les processus et les preuves physiques."],
+["strat","Offre et prix","Coût de revient de 200 000 FCFA, marge de 25 % sur le coût. Quel est le prix de vente ?",["225 000 FCFA","250 000 FCFA","260 000 FCFA","300 000 FCFA"],1,"200 000 × 1,25 = 250 000 FCFA."],
+["strat","Offre et prix","Dans une logique de prix, que représente le coût de revient ?",["Le plafond","Le plancher","La valeur perçue","Le prix du concurrent"],1,"Vendre sous le coût de revient fait perdre de l'argent."],
+["strat","Offre et prix","Achat à 500 000 FCFA, taux de marge de 40 % sur le coût d'achat. Quel est le prix de vente ?",["540 000 FCFA","600 000 FCFA","700 000 FCFA","833 333 FCFA"],2,"500 000 × 1,40 = 700 000 FCFA."],
+["strat","Offre et prix","Achat 600, vente 800. Quel est le taux de marque ?",["33 %","25 %","75 %","20 %"],1,"Marge de 200 sur un prix de vente de 800 : 25 %."],
+["strat","Démarche","Que désigne l'ICP ?",["Le profil du client idéal","Un indicateur de coût","Une clause de contrat","Un impôt"],0,"Ideal Customer Profile : secteur, taille, pays, décideur."],
+["strat","Démarche","À quoi sert un CRM ?",["À suivre les contacts et les opportunités","À calculer l'impôt","À fabriquer les produits","À gérer la paie"],0,"Un CRM garde la trace des échanges et des étapes. Un tableur peut suffire au début."],
+["strat","Démarche","Quelle est la première étape d'une démarche commerciale en 30 jours ?",["Acheter de la publicité","Clarifier l'offre en une phrase et définir le client idéal","Baisser les prix","Embaucher dix commerciaux"],1,"Sans offre claire ni cible précise, la prospection se disperse."],
+["strat","Démarche","Pourquoi tester un seul message à la fois ?",["C'est moins cher","Pour savoir ce qui explique le résultat","C'est obligatoire légalement","Pour envoyer moins de messages"],1,"Plusieurs changements simultanés empêchent d'identifier la cause."],
+["strat","Offre et prix","Le cross-selling consiste à…",["Baisser le prix","Vendre un produit complémentaire","Changer de fournisseur","Fermer un compte client"],1,"Le cross-selling propose un complément. L'upsell propose une version supérieure."],
+["strat","Offre et prix","Un prix fixé selon la valeur perçue repose sur…",["Le coût de production uniquement","Ce que le produit apporte au client","Le prix le plus bas du marché","Le hasard"],1,"On regarde le gain du client : économies, chiffre d'affaires, temps."],
+["strat","Démarche","Quel est un bon KPI hebdomadaire de prospection ?",["Le nombre de rendez-vous obtenus","Le nombre de cafés bus","La taille du bureau","Le nombre d'amis sur un réseau"],0,"Rendez-vous, propositions envoyées et contacts effectués."],
+
+// ---- Études de marché
+["marche","Étude","Quelle est la première étape d'une étude de marché ?",["Distribuer un questionnaire","Définir le problème de décision et les questions","Acheter des données","Rédiger les conclusions"],1,"On commence par la décision à éclairer, puis on choisit les méthodes."],
+["marche","Étude","Les données secondaires sont…",["Collectées spécialement pour l'étude","Déjà existantes : statistiques, rapports","Toujours fausses","Secrètes"],1,"On les rassemble avant toute collecte primaire, par économie."],
+["marche","Étude","Des entretiens individuels approfondis relèvent de…",["L'étude quantitative","L'étude qualitative","La comptabilité","La statistique douanière"],1,"Ils explorent les motivations avec peu de personnes."],
+["marche","Étude","Un questionnaire auprès de 400 personnes relève de…",["L'étude qualitative","L'étude quantitative","La veille","Du benchmark"],1,"Le quantitatif mesure et chiffre sur un grand nombre."],
+["marche","Étude","Un échantillon représentatif…",["Contient uniquement vos amis","Reflète la population ciblée","Est toujours de 10 personnes","Est choisi au hasard sans règle"],1,"Sinon les résultats sont biaisés."],
+["marche","Taille de marché","Que représente le TAM ?",["Le marché total pour ce type de produit","La part réaliste capturable","Le chiffre d'affaires de l'entreprise","Le nombre d'employés"],0,"TAM : Total Addressable Market."],
+["marche","Taille de marché","Que représente le SAM ?",["Le marché mondial","La part que l'offre et la zone permettent de servir","Les ventes de l'an dernier","Le prix moyen"],1,"SAM : Serviceable Available Market."],
+["marche","Taille de marché","Quel indicateur mesure la part réaliste que l'on peut capter ?",["TAM","SAM","SOM","CAC"],2,"SOM : Serviceable Obtainable Market, le plus petit des trois."],
+["marche","Taille de marché","Quelle est la logique d'une estimation bottom-up ?",["Prendre 1 % d'un grand marché","Multiplier le nombre de clients atteignables par le panier annuel","Copier un concurrent","Demander au hasard"],1,"On part des clients réels, ce qui rend le calcul vérifiable."],
+["marche","Taille de marché","500 clients atteignables achètent chacun 2 000 000 FCFA par an. Quel est le SAM annuel ?",["100 millions de FCFA","1 milliard de FCFA","10 milliards de FCFA","2,5 millions de FCFA"],1,"500 × 2 000 000 = 1 000 000 000 FCFA."],
+["marche","Concurrence","Combien de forces compte le modèle de Porter ?",["3","4","5","7"],2,"Rivalité, nouveaux entrants, substituts, clients, fournisseurs."],
+["marche","Concurrence","Laquelle est l'une des cinq forces de Porter ?",["Le pouvoir de négociation des clients","La météo","Le taux de change du jour","Le nombre d'employés"],0,"Avec le pouvoir des fournisseurs, c'est l'une des deux forces de négociation."],
+["marche","Concurrence","Dans un SWOT, les opportunités et les menaces sont…",["Internes","Externes","Financières seulement","Facultatives"],1,"Forces et faiblesses sont internes."],
+["marche","Concurrence","Un concurrent indirect est…",["Un concurrent éliminé","Une entreprise qui répond au même besoin autrement","Un fournisseur","Un client"],1,"Il vise le même besoin avec une autre solution."],
+["marche","Concurrence","Un benchmark consiste à…",["Comparer son offre à celles des concurrents sur des critères choisis","Acheter un concurrent","Copier ses prix","Fermer un site web"],0,"L'objectif est de trouver où se différencier."],
+["marche","Intelligence économique","Quel est le cycle de l'intelligence économique ?",["Besoin, collecte, analyse, diffusion, décision","Achat, vente, livraison","Plan, budget, contrat","Prix, coût, marge"],0,"On boucle : la décision génère de nouveaux besoins d'information."],
+["marche","Intelligence économique","Comment fiabiliser une information ?",["En la croisant avec au moins une autre source indépendante","En la copiant trois fois","En la lisant plus vite","En l'imprimant"],0,"Croiser, dater, sourcer."],
+["marche","Intelligence économique","Laquelle est une source ouverte ?",["Les statistiques douanières publiques","Un mot de passe volé","Un document interne confidentiel","Un e-mail privé"],0,"Les sources ouvertes sont légalement accessibles à tous."],
+["marche","Intelligence économique","Quel énoncé est un fait vérifiable ?",["« Ce marché va exploser »","« Selon un relevé douanier daté et sourcé, 1 200 machines ont été importées en 2024 »","« Tout le monde pense que c'est mieux »","« Les clients adorent la couleur bleue »"],1,"Un fait est daté, sourcé et vérifiable."],
+["marche","Intelligence économique","Quelle pratique est contraire à l'éthique de l'intelligence économique ?",["Lire la presse spécialisée","Se faire passer pour quelqu'un d'autre pour obtenir des informations","Consulter un registre public","Assister à un salon"],1,"Usurper une identité est illégal et contraire à l'éthique."],
+
+// ---- Finance entrepreneuriale
+["fin","Modèle économique","Combien de blocs compte le Business Model Canvas ?",["5","7","9","12"],2,"Neuf blocs, des segments clients à la structure de coûts."],
+["fin","Modèle économique","Que décrit le bloc « sources de revenus » ?",["Comment l'entreprise gagne de l'argent","Qui sont les fournisseurs","Les locaux","Les diplômes de l'équipe"],0,"Vente, abonnement, commission, service : la manière dont l'argent entre."],
+["fin","Modèle économique","Que mesure le CAC ?",["Le coût d'acquisition d'un client","Le chiffre d'affaires annuel","Le capital initial","Le coût d'achat de matériel"],0,"Customer Acquisition Cost."],
+["fin","Modèle économique","Que représente la LTV ?",["La valeur qu'un client rapporte sur toute sa durée de relation","Le loyer annuel","Le total des ventes d'un mois","Le taux de TVA"],0,"Lifetime Value."],
+["fin","Modèle économique","LTV de 300 000 FCFA et CAC de 100 000 FCFA. Quel est le rapport LTV / CAC ?",["0,33","3","30","200 000"],1,"300 000 ÷ 100 000 = 3, un repère souvent cité."],
+["fin","Analyse financière","La marge brute est…",["Le chiffre d'affaires moins le coût d'achat des marchandises vendues","Le résultat net","Le total du bilan","Les impôts"],0,"Elle précède les charges de structure."],
+["fin","Analyse financière","Le résultat net est…",["Le chiffre d'affaires","Ce qui reste après toutes les charges et l'impôt","La trésorerie","Le BFR"],1,"C'est la dernière ligne du compte de résultat."],
+["fin","Analyse financière","Que dit l'équilibre du bilan ?",["Actif = Passif","Actif = Chiffre d'affaires","Passif = Marge","Actif = Résultat"],0,"Ce que l'entreprise possède est égal à son financement."],
+["fin","Analyse financière","Pourquoi une entreprise rentable peut-elle manquer de trésorerie ?",["C'est impossible","Parce que ses clients paient tard ou ses stocks sont élevés","Parce qu'elle paie trop d'impôts","Parce que la marge est trop haute"],1,"Le résultat enregistre la vente, la trésorerie l'encaissement."],
+["fin","Analyse financière","Comment calcule-t-on le BFR ?",["Stocks + créances clients − dettes fournisseurs","Actif − passif","Ventes − achats","Capital + dettes"],0,"Le BFR est l'argent immobilisé dans le cycle d'exploitation."],
+["fin","Analyse financière","Le BFR augmente lorsque…",["Les clients paient plus tard","Les clients paient comptant","Les stocks baissent","Les fournisseurs sont payés plus tard"],0,"Des créances plus longues immobilisent davantage d'argent."],
+["fin","Analyse financière","Charges fixes de 600 000 FCFA, marge unitaire de 20 000 FCFA. Quel est le seuil de rentabilité en unités ?",["20","30","300","12 000"],1,"600 000 ÷ 20 000 = 30 unités."],
+["fin","Analyse financière","Quel exemple est une charge fixe ?",["Le loyer","Les matières premières","La commission au pourcentage","Le carburant par livraison"],0,"Elle ne varie pas avec le volume d'activité à court terme."],
+["fin","Analyse financière","Quel exemple est une charge variable ?",["Le loyer","Les matières premières utilisées","L'assurance annuelle","Le salaire du gérant"],1,"Elle varie avec la quantité produite ou vendue."],
+["fin","Évaluation de projet","Investissement de 1 000 000 FCFA, valeur finale de 1 250 000 FCFA. Quel est le ROI ?",["12,5 %","20 %","25 %","125 %"],2,"(1 250 000 − 1 000 000) ÷ 1 000 000 = 25 %."],
+["fin","Évaluation de projet","Le délai de récupération est…",["Le temps pour rembourser l'investissement","La durée d'un contrat","Un délai de livraison","Un délai de paiement fournisseur"],0,"Il indique en combien de temps les flux couvrent la mise de départ."],
+["fin","Évaluation de projet","Une VAN positive signifie que…",["Le projet est interdit","Le projet crée de la valeur au taux retenu","Le projet est gratuit","Le projet n'a pas de risque"],1,"Les flux actualisés dépassent l'investissement."],
+["fin","Évaluation de projet","À quoi sert un plan de trésorerie ?",["Anticiper les entrées et sorties d'argent","Fixer le salaire","Choisir un logo","Calculer la TVA mondiale"],0,"Il permet de repérer les mois où l'argent manquera."],
+["fin","Évaluation de projet","Quel est un signal d'alerte dans un projet ?",["Des ventes prévues sans clients identifiés ni preuves de demande","Des hypothèses écrites","Un plan de trésorerie sur 12 mois","Trois scénarios"],0,"Sans preuve de demande, les prévisions sont de simples souhaits."],
+["fin","Évaluation de projet","Un consultant non autorisé peut-il recommander un investissement précis à un tiers ?",["Oui, c'est libre","Non : les domaines réglementés exigent compétences et autorisations","Oui, s'il le promet par écrit","Oui, si c'est un ami"],1,"Le conseil en investissement est réglementé : on analyse, on ne promet pas de rendement."]
+];
+
+// Vrai ou faux : [module, thème, affirmation, vrai?, explication]
+FOLIO.tf = [
+["dev","Qualification","Qualifier un prospect avant de proposer un prix fait gagner du temps.",true,"On évite les propositions inutiles."],
+["dev","Prospection","Un premier appel de prospection doit servir à vendre immédiatement.",false,"Il sert à obtenir un rendez-vous."],
+["dev","Négociation","Une concession se fait idéalement contre une contrepartie.",true,"Sinon l'autre partie comprend qu'elle peut en obtenir davantage gratuitement."],
+["dev","Négociation","En négociation raisonnée, on défend sa position plutôt que ses intérêts.",false,"On travaille sur les intérêts."],
+["dev","Négociation","La MESORE est la meilleure solution de rechange en l'absence d'accord.",true,"C'est le nom français du BATNA."],
+["dev","Export","Avec EXW, le vendeur paie le transport principal jusqu'au pays de l'acheteur.",false,"En EXW, le transport est à la charge de l'acheteur."],
+["dev","Export","Avec DDP, le vendeur assume aussi les droits d'importation.",true,"DDP : livraison dédouanée à destination."],
+["dev","Export","Les Incoterms sont publiés par la Chambre de commerce internationale.",true,"Version en vigueur : Incoterms 2020."],
+["dev","Partenariats","Un joli site web suffit à valider un partenaire étranger.",false,"Il faut vérifier l'existence légale et les références."],
+["dev","Entonnoir","Le taux de conversion mesure le passage d'une étape à la suivante.",true,"On le calcule étape par étape ou globalement."],
+["dev","Qualification","Un seul critère BANT manquant interdit toute suite avec le prospect.",false,"Il oriente la prochaine action, il ne ferme pas la porte."],
+["dev","Prospection","Une objection est souvent une demande d'information ou de réassurance.",true,"On écoute, on reformule, on répond."],
+
+["strat","STP","Un bon segment doit être mesurable et accessible.",true,"Sinon on ne peut ni le chiffrer ni le servir."],
+["strat","STP","Le positionnement se décide uniquement par le logo.",false,"C'est une perception globale, face aux alternatives."],
+["strat","STP","Cibler tout le monde est généralement la meilleure stratégie pour une petite structure.",false,"Une niche bien servie est plus réaliste."],
+["strat","Offre et prix","Le prix plancher est en général le coût de revient.",true,"En dessous, on perd de l'argent."],
+["strat","Offre et prix","Le taux de marque se calcule sur le prix de vente.",true,"Taux de marque = marge ÷ prix de vente."],
+["strat","Offre et prix","Le taux de marge se calcule sur le prix de vente.",false,"Il se calcule sur le coût d'achat."],
+["strat","Offre et prix","Les 4P sont Produit, Prix, Place et Promotion.",true,"Le mix marketing de base."],
+["strat","Offre et prix","Une proposition de valeur est la liste complète des caractéristiques techniques.",false,"Elle exprime le bénéfice pour le client."],
+["strat","Offre et prix","Le cross-selling consiste à vendre un produit complémentaire.",true,"Par exemple une maintenance avec une machine."],
+["strat","Démarche","Tester plusieurs messages en même temps permet de savoir lequel marche.",false,"On ne peut plus isoler la cause du résultat."],
+["strat","Démarche","Un ICP décrit le client idéal.",true,"Ideal Customer Profile."],
+["strat","Démarche","Un tableur peut servir de CRM simple au début.",true,"L'important est de noter chaque échange."],
+
+["marche","Étude","Les données secondaires sont collectées spécialement pour l'étude.",false,"Ce sont des données déjà existantes."],
+["marche","Étude","Un entretien approfondi relève de l'étude qualitative.",true,"Il explore des motivations."],
+["marche","Taille de marché","Le SOM est toujours plus grand que le SAM.",false,"Le SOM est une part du SAM, donc plus petit."],
+["marche","Taille de marché","Le TAM représente le marché total pour un produit.",true,"Total Addressable Market."],
+["marche","Taille de marché","Une approche bottom-up part du nombre de clients et du panier moyen.",true,"Elle est plus vérifiable qu'un simple pourcentage."],
+["marche","Concurrence","Les cinq forces de Porter incluent le pouvoir des fournisseurs.",true,"Avec le pouvoir des clients."],
+["marche","Concurrence","Forces et faiblesses d'un SWOT sont des facteurs externes.",false,"Ils sont internes. Opportunités et menaces sont externes."],
+["marche","Concurrence","Un produit de substitution peut menacer une offre sans être identique.",true,"Il répond au même besoin autrement."],
+["marche","Intelligence économique","Une seule source suffit si elle semble sérieuse.",false,"Il faut croiser au moins deux sources indépendantes."],
+["marche","Intelligence économique","Une estimation doit être distinguée d'un fait mesuré.",true,"Sinon les conclusions sont faussées."],
+["marche","Intelligence économique","La veille consiste à surveiller régulièrement des informations utiles.",true,"Avec des alertes sur des mots-clés ou des sources."],
+["marche","Intelligence économique","Usurper une identité pour obtenir des informations est une pratique éthique.",false,"C'est illégal et contraire à l'éthique."],
+
+["fin","Analyse financière","Un bénéfice comptable garantit qu'il y a de la trésorerie.",false,"Les ventes à crédit ne sont pas encore encaissées."],
+["fin","Analyse financière","Le BFR augmente si les clients paient plus tard.",true,"Les créances clients augmentent."],
+["fin","Analyse financière","Le seuil de rentabilité est le niveau d'activité où le résultat est nul.",true,"Charges fixes ÷ marge unitaire."],
+["fin","Analyse financière","Un loyer est généralement une charge fixe.",true,"Il ne dépend pas du volume vendu."],
+["fin","Évaluation de projet","Le ROI compare le gain net à l'investissement.",true,"ROI = (gain − coût) ÷ coût."],
+["fin","Modèle économique","Un CAC élevé est toujours un signe positif.",false,"Il signifie qu'acquérir un client coûte cher."],
+["fin","Analyse financière","Le bilan présente le financement (passif) et ce que possède l'entreprise (actif).",true,"Actif = passif."],
+["fin","Évaluation de projet","Une VAN positive indique que le projet crée de la valeur au taux retenu.",true,"Les flux futurs actualisés dépassent la mise de départ."],
+["fin","Analyse financière","Le chiffre d'affaires est la même chose que le bénéfice.",false,"Le chiffre d'affaires est le total des ventes, avant charges."],
+["fin","Évaluation de projet","Un consultant peut promettre un rendement garanti à un investisseur.",false,"Il ne peut ni promettre un rendement ni exercer un conseil réglementé sans autorisation."],
+["fin","Évaluation de projet","Il faut formuler des hypothèses explicites dans l'évaluation d'un projet.",true,"Elles permettent de les tester."],
+["fin","Évaluation de projet","Trois scénarios aident à tester un plan : prudent, central, optimiste.",true,"On vérifie que le projet survit au scénario prudent."]
+];
+
+// Mises en situation : { m, t, ctx, q, o:[4], a, why:[4], model }
+FOLIO.cases = [
+{ m:"dev", t:"Premier client export", ctx:"Une PME togolaise de transformation de manioc veut vendre en Italie. Elle a un seul contact acheteur, aucun prix de revient calculé et une capacité de 4 tonnes par mois. Le dirigeant vous demande un plan d'action pour signer son premier client.",
+  q:"Quelle est votre première action ?",
+  o:["Envoyer une offre au contact acheteur dès aujourd'hui","Calculer le prix de revient et la marge minimale avant tout contact","Contacter dix importateurs italiens en même temps","Baisser le prix pour attirer le premier client"], a:1,
+  why:["Sans prix de revient, l'offre peut faire perdre de l'argent.","Correct : le coût fixe le plancher du prix et la marge minimale acceptable.","Sans coûts ni capacité claire, on disperse l'effort.","Baisser le prix sans connaître le coût peut rendre la vente déficitaire."],
+  model:"Calculer le prix de revient complet (matière, transformation, emballage, transport, douane) et la marge minimale. Ensuite seulement, préparer une offre avec les Incoterms, la capacité de 4 tonnes par mois et un paiement sécurisé." },
+{ m:"dev", t:"Paiement à 90 jours", ctx:"Un distributeur étranger que vous ne connaissez pas passe une commande importante. Il exige un paiement 90 jours après livraison.",
+  q:"Que recommandez-vous au fournisseur ?",
+  o:["Accepter pour ne pas perdre la commande","Vérifier l'entreprise et proposer un acompte avec un crédit documentaire","Refuser sans discuter","Livrer d'abord et réclamer ensuite"],a:1,
+  why:["Le risque d'impayé est entièrement porté par le vendeur.","Correct : vérification d'existence et références, puis une sécurisation du paiement.","Refuser sans explorer ferme une opportunité.","Livrer sans garantie expose à l'impayé."],
+  model:"Vérifier l'existence légale et les références du distributeur, proposer un acompte et un moyen de paiement sécurisé (crédit documentaire), ou commencer par une commande test plus petite avant d'élargir les conditions de paiement." },
+{ m:"strat", t:"Cibler un logiciel de stock", ctx:"Un jeune entrepreneur vend un logiciel de gestion de stock. Il hésite entre cibler toutes les boutiques ou les grossistes de 5 à 20 employés.",
+  q:"Quelle stratégie de ciblage est la plus pertinente pour démarrer ?",
+  o:["Toutes les boutiques, pour maximiser les ventes","Les grossistes de 5 à 20 employés, avec un besoin de stock fort","Seulement les grandes multinationales","Aucun ciblage : on verra"],a:1,
+  why:["Trop large : message et canaux flous.","Correct : segment mesurable, accessible, avec un besoin marqué.","Trop difficile à atteindre pour une petite structure.","Sans cible, la prospection se disperse."],
+  model:"Choisir une niche : grossistes de 5 à 20 employés. Définir l'ICP, lister 50 entreprises, tester un message centré sur les ruptures et pertes de stock, puis mesurer les résultats avant d'élargir." },
+{ m:"strat", t:"Fixer le prix", ctx:"Prix de revient d'une machine : 800 000 FCFA. Les concurrents vendent entre 1 000 000 et 1 100 000 FCFA. Votre machine fait économiser environ 400 000 FCFA par an au client.",
+  q:"Quel prix retenez-vous ?",
+  o:["840 000 FCFA, coût plus 5 %","Environ 1 050 000 FCFA en défendant les économies apportées","700 000 FCFA, sous le coût, pour gagner des parts","2 000 000 FCFA, bien au-dessus du marché"],a:1,
+  why:["Très en dessous du marché, on laisse de la marge sur la table.","Correct : aligné sur le marché, justifié par la valeur perçue.","Sous le coût de revient : perte à chaque vente.","Hors du marché, sans preuve de valeur suffisante."],
+  model:"Fixer le prix près de la fourchette du marché, autour de 1 050 000 FCFA, et le justifier par les économies annuelles de 400 000 FCFA." },
+{ m:"marche", t:"Un marché pour les briques", ctx:"Un client veut lancer une machine à briques. Il veut savoir si le marché existe. Vous avez deux semaines et peu de budget.",
+  q:"Quelle démarche choisissez-vous ?",
+  o:["Un sondage de 2 000 personnes","Recherche documentaire sur les importations et les concurrents, puis une dizaine d'entretiens et une estimation bottom-up","Une seule discussion avec un ami","Copier l'étude d'un autre pays"],a:1,
+  why:["Trop long et trop cher pour le délai.","Correct : données secondaires, quelques entretiens ciblés, puis un calcul simple.","Un avis isolé n'est pas une étude.","Un autre pays a un contexte différent."],
+  model:"Réunir les données secondaires (importations, constructions, concurrents), réaliser 10 entretiens avec des clients potentiels, puis estimer le SAM par clients atteignables × panier annuel. Présenter une fourchette et les hypothèses." },
+{ m:"marche", t:"Deux sources, deux chiffres", ctx:"Deux sources publient des importations de machines très différentes : 1 200 et 700 unités pour la même année.",
+  q:"Que faites-vous ?",
+  o:["Prendre la moyenne sans vérifier","Choisir le chiffre le plus élevé","Vérifier le périmètre, croiser avec une troisième source et présenter une fourchette","Ignorer les deux"],a:2,
+  why:["Une moyenne mélange des périmètres différents.","Choisir sans raison peut surévaluer le marché.","Correct : codes douaniers, année, neuf ou occasion, puis source supplémentaire.","On perd l'information utile."],
+  model:"Comparer les définitions (codes douaniers, neuf ou occasion, année), croiser avec une troisième source, noter l'écart, et présenter une fourchette avec la source et la date de chaque chiffre." },
+{ m:"fin", t:"Bénéfice sans argent", ctx:"Le dirigeant d'une PME dit : « Nous avons fait 2 millions de FCFA de bénéfice cette année, mais le compte en banque est presque vide. »",
+  q:"Que regardez-vous en premier ?",
+  o:["Le logo de l'entreprise","Les créances clients, les stocks et le BFR","Seulement le chiffre d'affaires","Le prix des concurrents"],a:1,
+  why:["Sans rapport avec l'écart bénéfice et trésorerie.","Correct : le bénéfice peut être immobilisé en créances ou en stocks.","Le chiffre d'affaires n'explique pas l'écart.","Le prix des concurrents n'explique pas la trésorerie."],
+  model:"Analyser les créances clients (délais d'encaissement), les stocks et les dettes fournisseurs pour calculer le BFR. Construire ensuite un plan de trésorerie sur 12 mois et proposer des actions : relances, acomptes, réduction des stocks." },
+{ m:"fin", t:"La promesse de rendement", ctx:"Un ami veut que vous lui garantissiez qu'investir dans son projet rapporte 30 % par an.",
+  q:"Que répondez-vous ?",
+  o:["« Oui, je te garantis 30 % »","Je ne peux pas garantir un rendement. Je peux analyser tes hypothèses et tes scénarios","« Aucun projet ne rapporte jamais »","Transférer l'argent d'un tiers sans analyse"],a:1,
+  why:["Une promesse de rendement est trompeuse et risquée.","Correct : analyser, structurer, rappeler les limites.","Faux, et ne répond pas à la demande.","Imprudent et potentiellement illégal."],
+  model:"Refuser toute promesse de rendement. Proposer d'examiner les hypothèses, le plan de trésorerie et trois scénarios, et rappeler que le conseil en investissement est un domaine réglementé qui demande compétences et autorisations." }
+];
+
+</script>
+<script>
+window.FOLIO = window.FOLIO || {};
+// [formes reconnues dans le texte (séparées par |), mot-vedette, anglais, italien, définition courte]
+FOLIO.gloss = [
+["développement des affaires|développement d'affaires","développement des affaires","business development","sviluppo commerciale","Activité qui crée de nouvelles sources de revenus : clients, marchés, partenaires."],
+["prospection|prospecter","prospection","prospecting, outreach","prospezione, ricerca di nuovi clienti","Recherche active de clients potentiels avant toute proposition commerciale."],
+["prospect|prospects","prospect","prospect","potenziale cliente","Client potentiel identifié, pas encore client."],
+["lead|leads","lead","lead","contatto commerciale (lead)","Contact commercial potentiel, à qualifier."],
+["pipeline","pipeline","sales pipeline","pipeline commerciale","Liste des opportunités de vente classées par étape."],
+["entonnoir|tunnel de vente","entonnoir de vente","sales funnel","imbuto di vendita","Représentation des étapes qui mènent du contact à la vente."],
+["taux de conversion","taux de conversion","conversion rate","tasso di conversione","Part des contacts qui passent à l'étape suivante."],
+["qualifier|qualification","qualification","qualification","qualificazione","Vérifier qu'un prospect a le budget, l'autorité, le besoin et le délai."],
+["bant","BANT","BANT","BANT","Budget, Autorité, Besoin, Délai : grille de qualification."],
+["budget","budget","budget","budget","Somme que le client peut consacrer à l'achat."],
+["autorité","autorité (décideur)","decision-maker","decisore","Personne qui valide la commande."],
+["délai|timeline","délai","timeline","tempistica","Moment où le client doit décider ou être livré."],
+["accroche","accroche","hook, opening line","frase di apertura","Première phrase pour retenir l'attention."],
+["script","script d'appel","call script","script di chiamata","Trame préparée d'un appel."],
+["objection|objections","objection","objection","obiezione","Frein exprimé par le client."],
+["argumentaire","argumentaire","sales pitch","argomentazioni di vendita","Ensemble d'arguments pour convaincre."],
+["relance|relances","relance","follow-up","sollecito, ricontatto","Nouvelle prise de contact après un premier échange."],
+["appel à froid|cold call","appel à froid","cold call","chiamata a freddo","Appel à un prospect qui ne vous connaît pas."],
+["closing","closing","closing","chiusura della vendita","Phase finale où l'on conclut la vente."],
+["négociation|négocier","négociation","negotiation","negoziazione","Discussion pour trouver un accord entre deux parties."],
+["concession|concessions|concéder","concession","concession","concessione","Renoncement partiel fait en échange d'une contrepartie."],
+["contrepartie","contrepartie","trade-off, counterpart","contropartita","Ce que l'on reçoit en échange d'une concession."],
+["position|positions","position (négociation)","stated position","posizione","Ce que l'autre demande explicitement."],
+["intérêt|intérêts","intérêt (négociation)","underlying interest","interesse","Raison profonde derrière la demande."],
+["mesore|batna","MESORE (BATNA)","BATNA (best alternative to a negotiated agreement)","BATNA (migliore alternativa a un accordo negoziato)","Meilleure solution de rechange si l'accord échoue."],
+["remise|remises","remise","discount","sconto","Réduction accordée sur le prix."],
+["exclusivité","exclusivité","exclusivity","esclusiva","Droit réservé à un seul partenaire."],
+["partenariat|partenariats","partenariat","partnership","partnership, collaborazione","Collaboration organisée entre deux entreprises."],
+["due diligence","due diligence","due diligence","due diligence, verifica approfondita","Vérification préalable d'un partenaire ou d'un projet."],
+["registre du commerce","registre du commerce","trade register","registro delle imprese","Registre officiel où une entreprise est immatriculée."],
+["références|référence","références","references","referenze","Clients ou fournisseurs qui peuvent témoigner."],
+["incoterms|incoterm","Incoterms","Incoterms","Incoterms (termini di resa)","Règles internationales sur la répartition des coûts, risques et formalités."],
+["exw","EXW (Ex Works)","EXW – Ex Works","EXW (franco fabbrica)","L'acheteur prend en charge presque tout dès les locaux du vendeur."],
+["fob","FOB (Free On Board)","FOB – Free On Board","FOB (franco a bordo)","Le vendeur charge sur le navire ; les risques passent à l'acheteur à bord."],
+["cif","CIF","CIF – Cost, Insurance and Freight","CIF (costo, assicurazione e nolo)","Le vendeur paie transport et assurance jusqu'au port d'arrivée."],
+["dap","DAP","DAP – Delivered at Place","DAP (reso al luogo di destinazione)","Livré au lieu convenu, sans déchargement ni dédouanement import."],
+["ddp","DDP","DDP – Delivered Duty Paid","DDP (reso sdoganato)","Livré, droits d'importation payés par le vendeur."],
+["crédit documentaire","crédit documentaire","letter of credit","credito documentario, lettera di credito","Engagement d'une banque de payer sur présentation de documents conformes."],
+["remise documentaire","remise documentaire","documentary collection","incasso documentario","Les banques transmettent les documents contre paiement ou acceptation."],
+["acompte","acompte","down payment, deposit","acconto","Somme versée avant la livraison."],
+["dédouaner|dédouanement","dédouanement","customs clearance","sdoganamento","Formalités pour faire entrer ou sortir une marchandise."],
+["droits de douane|droits d'importation","droits de douane","customs duties","dazi doganali","Taxes perçues à l'importation."],
+["importateur|importateurs","importateur","importer","importatore","Entreprise qui achète à l'étranger pour revendre."],
+["exportateur","exportateur","exporter","esportatore","Entreprise qui vend à l'étranger."],
+["distributeur","distributeur","distributor","distributore","Entreprise qui revend les produits d'un fabricant."],
+["fidéliser|fidélisation","fidélisation","customer retention","fidelizzazione","Garder les clients existants."],
+["segmentation|segmenter|segment|segments","segmentation","segmentation","segmentazione","Découpage du marché en groupes de clients similaires."],
+["ciblage|cibler","ciblage","targeting","targeting, individuazione del target","Choix des segments à servir en priorité."],
+["positionnement|positionner","positionnement","positioning","posizionamento","Place de l'offre dans l'esprit du client."],
+["niche","niche","niche","nicchia","Petit segment très spécifique."],
+["b2b","B2B","B2B (business to business)","B2B (da azienda ad azienda)","Vente d'une entreprise à une autre entreprise."],
+["icp","ICP","ICP – ideal customer profile","profilo del cliente ideale","Description du client idéal."],
+["persona","persona","persona","persona (profilo cliente tipo)","Portrait type d'un client."],
+["proposition de valeur","proposition de valeur","value proposition","proposta di valore","Raison pour laquelle le client vous choisit."],
+["mix marketing|4p","mix marketing (4P)","marketing mix","marketing mix","Produit, prix, place, promotion."],
+["pricing","pricing","pricing","politica dei prezzi","Méthode pour fixer le prix de vente."],
+["prix de revient|coût de revient","prix de revient","cost price","costo pieno","Total des coûts pour produire et livrer un bien."],
+["coût majoré|cost-plus","coût majoré","cost-plus pricing","prezzo a costo maggiorato","Prix de revient plus une marge."],
+["valeur perçue","valeur perçue","perceived value","valore percepito","Valeur que le client croit recevoir."],
+["upsell|montée en gamme","montée en gamme (upsell)","upsell","vendita di livello superiore","Vendre une version supérieure."],
+["cross-selling|cross-sell|vente croisée","vente croisée","cross-selling","vendita incrociata","Vendre un produit complémentaire."],
+["crm","CRM","CRM – customer relationship management","CRM (gestione delle relazioni con i clienti)","Outil de suivi des contacts et des ventes."],
+["kpi|indicateur|indicateurs","KPI (indicateur clé)","key performance indicator (KPI)","indicatore chiave di prestazione (KPI)","Mesure chiffrée du résultat d'une action."],
+["étude de marché","étude de marché","market research","ricerca di mercato","Collecte et analyse d'informations sur un marché."],
+["données secondaires|secondaires","données secondaires","secondary data","dati secondari","Données déjà publiées."],
+["données primaires|primaires","données primaires","primary data","dati primari","Données collectées spécialement pour l'étude."],
+["qualitatif|qualitative","étude qualitative","qualitative research","ricerca qualitativa","Entretiens pour comprendre les motivations."],
+["quantitatif|quantitative","étude quantitative","quantitative research","ricerca quantitativa","Mesures chiffrées sur un grand échantillon."],
+["échantillon","échantillon","sample","campione","Sous-ensemble de la population interrogée."],
+["biais|biaisés","biais","bias","distorsione (bias)","Distorsion systématique des résultats."],
+["tam","TAM","TAM – total addressable market","mercato totale (TAM)","Marché total pour ce type de produit."],
+["sam","SAM","SAM – serviceable available market","mercato servibile (SAM)","Part du marché que l'offre et la zone permettent de servir."],
+["som","SOM","SOM – serviceable obtainable market","mercato ottenibile (SOM)","Part réaliste que l'on peut capter."],
+["bottom-up","bottom-up","bottom-up","approccio bottom-up","Estimation à partir des clients et du panier."],
+["panier","panier moyen","average basket","scontrino medio, valore medio d'acquisto","Montant moyen d'un achat."],
+["concurrent|concurrents|concurrence","concurrent","competitor","concorrente","Entreprise qui vise les mêmes clients."],
+["porter","cinq forces de Porter","Porter's five forces","cinque forze di Porter","Modèle d'analyse de l'intensité concurrentielle d'un secteur."],
+["barrières à l'entrée|barrière à l'entrée","barrière à l'entrée","barrier to entry","barriera all'ingresso","Obstacle qui protège un secteur de nouveaux entrants."],
+["produit de substitution|produits de substitution|substitut|substituts","produit de substitution","substitute product","prodotto sostitutivo","Solution différente qui répond au même besoin."],
+["pouvoir de négociation","pouvoir de négociation","bargaining power","potere contrattuale","Capacité à imposer ses conditions."],
+["swot","SWOT","SWOT","analisi SWOT","Forces, faiblesses, opportunités, menaces."],
+["benchmark|benchmarking","benchmark","benchmark","analisi comparativa (benchmark)","Comparaison avec les concurrents sur des critères."],
+["avantage concurrentiel","avantage concurrentiel","competitive advantage","vantaggio competitivo","Ce qui distingue durablement une entreprise."],
+["intelligence économique","intelligence économique","competitive intelligence","intelligence economica","Collecte et analyse d'informations pour décider."],
+["veille","veille","monitoring, watch","monitoraggio (veille)","Surveillance régulière d'informations utiles."],
+["sourcing","sourcing","sourcing","approvvigionamento","Recherche et sélection de fournisseurs."],
+["source ouverte|sources ouvertes","source ouverte","open source (OSINT)","fonte aperta","Information légalement accessible à tous."],
+["modèle économique","modèle économique","business model","modello di business","Façon dont l'entreprise crée et capte de la valeur."],
+["business model canvas|canvas","Business Model Canvas","Business Model Canvas","Business Model Canvas","Outil à neuf blocs pour décrire un modèle économique."],
+["marge unitaire","marge unitaire","unit margin","margine unitario","Ce qui reste d'une vente après son coût direct."],
+["cac","CAC","CAC – customer acquisition cost","costo di acquisizione cliente (CAC)","Coût moyen pour acquérir un client."],
+["ltv","LTV","LTV – customer lifetime value","valore del cliente nel tempo (LTV)","Valeur d'un client sur toute la relation."],
+["abonnement","abonnement","subscription","abbonamento","Paiement récurrent pour un service."],
+["chiffre d'affaires","chiffre d'affaires","revenue, turnover","fatturato","Total des ventes sur une période."],
+["marge brute","marge brute","gross margin","margine lordo","Chiffre d'affaires moins coût d'achat des marchandises."],
+["taux de marge","taux de marge","markup rate","tasso di ricarico (markup)","Marge divisée par le coût d'achat."],
+["taux de marque","taux de marque","gross margin rate","margine percentuale sul prezzo di vendita","Marge divisée par le prix de vente."],
+["ebe|ebitda","EBE (EBITDA)","EBITDA","EBITDA (margine operativo lordo)","Résultat avant amortissements, intérêts et impôts."],
+["résultat net","résultat net","net income, net profit","utile netto","Ce qui reste après toutes les charges et l'impôt."],
+["compte de résultat","compte de résultat","income statement","conto economico","Document qui mesure la performance sur une période."],
+["bilan","bilan","balance sheet","stato patrimoniale, bilancio","Photographie du patrimoine à une date."],
+["actif","actif","assets","attivo","Ce que l'entreprise possède."],
+["passif","passif","liabilities and equity","passivo","Financement : capitaux propres et dettes."],
+["capitaux propres|fonds propres","capitaux propres","equity","patrimonio netto, mezzi propri","Argent apporté par les associés et bénéfices conservés."],
+["dette|dettes","dette","debt","debito","Somme à rembourser."],
+["créances clients|créances|créance","créances clients","accounts receivable","crediti verso clienti","Sommes que les clients doivent encore payer."],
+["stock|stocks","stock","inventory, stock","scorte, magazzino","Marchandises ou matières conservées avant vente."],
+["trésorerie","trésorerie","cash, cash flow","liquidità, tesoreria","Argent disponible et flux d'encaissements et de décaissements."],
+["bfr|besoin en fonds de roulement","BFR","working capital requirement","fabbisogno di capitale circolante","Stocks + créances clients − dettes fournisseurs."],
+["charges fixes|charge fixe","charges fixes","fixed costs","costi fissi","Charges qui ne varient pas avec le volume."],
+["charges variables|coût variable|coûts variables","coût variable","variable costs","costi variabili","Charges qui varient avec le volume."],
+["seuil de rentabilité|point mort","seuil de rentabilité","break-even point","punto di pareggio","Niveau d'activité où le résultat est nul."],
+["rentabilité|rentable","rentabilité","profitability","redditività","Capacité à dégager un bénéfice."],
+["roi","ROI","ROI – return on investment","ritorno sull'investimento (ROI)","(Gain − coût) ÷ coût."],
+["van|valeur actuelle nette","VAN","NPV – net present value","valore attuale netto (VAN)","Flux futurs ramenés à aujourd'hui, moins l'investissement."],
+["délai de récupération","délai de récupération","payback period","periodo di recupero (payback)","Temps pour rembourser l'investissement."],
+["hypothèse|hypothèses","hypothèse","assumption","ipotesi","Supposition à tester dans un projet."],
+["scénario|scénarios","scénario","scenario","scenario","Version possible de l'avenir : prudent, central, optimiste."],
+["plan de trésorerie|prévision de trésorerie","plan de trésorerie","cash flow forecast","piano di tesoreria","Prévision des entrées et sorties d'argent."],
+["business plan","business plan","business plan","piano aziendale (business plan)","Document qui présente un projet et ses chiffres."],
+["investissement|investir","investissement","investment","investimento","Argent engagé pour obtenir un gain futur."],
+["private equity|capital-investissement","private equity","private equity","private equity, capitale di rischio","Investissement dans des entreprises non cotées."],
+["levée de fonds","levée de fonds","fundraising","raccolta di capitali","Recherche d'investisseurs pour financer l'entreprise."],
+["taux d'intérêt","taux d'intérêt","interest rate","tasso d'interesse","Prix de l'argent emprunté."],
+["tva","TVA","VAT","IVA","Taxe sur la valeur ajoutée."],
+["amortissement|amortissements","amortissement","depreciation","ammortamento","Répartition du coût d'un bien sur sa durée d'usage."],
+["devis","devis","quotation","preventivo","Offre de prix détaillée avant commande."],
+["facture pro forma|pro forma","facture pro forma","pro forma invoice","fattura proforma","Facture provisoire annonçant le prix."],
+["contrat","contrat","contract","contratto","Accord écrit qui lie les parties."],
+["clause|clauses","clause","clause","clausola","Disposition d'un contrat."],
+["agent commercial","agent commercial","sales agent","agente di commercio","Intermédiaire qui prospecte pour une entreprise."],
+["appel d'offres","appel d'offres","call for tenders","gara d'appalto","Procédure où l'acheteur met des fournisseurs en concurrence."],
+["machines industrielles|machine industrielle","machines industrielles","industrial machinery","macchinari industriali","Équipements utilisés dans la production."],
+["logiciel de gestion de stock","logiciel de gestion de stock","inventory management software","software di gestione del magazzino","Programme de suivi des entrées et sorties de stock."],
+["rotation des stocks","rotation des stocks","inventory turnover","rotazione delle scorte","Nombre de fois où le stock est renouvelé sur une période."],
+["inflation","inflation","inflation","inflazione","Hausse générale des prix."],
+["réseautage|networking","réseautage","networking","networking","Construire et entretenir un réseau de contacts."],
+["elevator pitch|pitch","elevator pitch","elevator pitch","presentazione lampo (elevator pitch)","Présentation très courte et convaincante."],
+["acquisition","acquisition (client)","acquisition","acquisizione","Fait d'obtenir un nouveau client."],
+["marge","marge","margin","margine","Différence entre le prix de vente et le coût."]
+];
+
+</script>
+<script>
+(function () {
+"use strict";
+var F = window.FOLIO;
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+var pad = function (n) { return String(n).padStart(2, "0"); };
+var dkey = function (d) { d = d || new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+var addDays = function (k, n) { var p = k.split("-").map(Number); return dkey(new Date(p[0], p[1] - 1, p[2] + n)); };
+var norm = function (s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/’/g, "'"); };
+var nf = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
+var nf0 = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
+var MOD = {}; F.modules.forEach(function (m) { MOD[m.id] = m; });
+
+// ---------- icônes ----------
+var IC = {
+  home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  book: '<path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h12"/>',
+  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  tools: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  check: '<path d="M5 12l5 5 9-10"/>',
+  loop: '<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>'
+};
+var svg = function (n, s) { s = s || 22; return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + "</svg>"; };
+var LOGO = '<svg width="40" height="40" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#14213D"/><path d="M96 168a24 24 0 0 1 24-24h82l34 38h156a24 24 0 0 1 24 24v26H96z" fill="#E5B77A"/><path d="M96 214a24 24 0 0 1 24-24h272a24 24 0 0 1 24 24v152a24 24 0 0 1-24 24H120a24 24 0 0 1-24-24z" fill="#FFFFFF"/><circle cx="256" cy="294" r="62" fill="#FCA311"/><text x="256" y="322" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="88" fill="#14213D">$</text></svg>';
+
+// ---------- éléments d'entraînement ----------
+var ITEMS = {};
+F.qcm.forEach(function (r, i) { ITEMS["q" + i] = { id: "q" + i, type: "qcm", m: r[0], tag: r[1], q: r[2], o: r[3], a: r[4], e: r[5] }; });
+F.tf.forEach(function (r, i) { ITEMS["t" + i] = { id: "t" + i, type: "tf", m: r[0], tag: r[1], q: r[2], v: r[3], e: r[4] }; });
+F.cases.forEach(function (c, i) { ITEMS["c" + i] = { id: "c" + i, type: "case", m: c.m, tag: "Mise en situation", t: c.t, ctx: c.ctx, q: c.q, o: c.o, a: c.a, why: c.why, model: c.model }; });
+var IDS = Object.keys(ITEMS);
+var PRACTICE = IDS.filter(function (id) { return ITEMS[id].type !== "case"; });
+
+// ---------- aléatoire ----------
+function hash(s) { var h = 1779033703 ^ s.length; for (var i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); } return h >>> 0; }
+function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function shuffle(a, r) { r = r || Math.random; a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+// ---------- état et sauvegarde ----------
+var KEY = "folio.v1";
+function blank() { return { v: 1, upd: 0, q: {}, tags: {}, days: {}, read: {}, words: [], custom: [], speed: { best: 0 }, daily: {}, exam: { best: 0 }, cases: {}, ms: 0, nans: 0 }; }
+var S = blank();
+try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); if (p && p.v === 1) { S = Object.assign(blank(), p); } } } catch (e) {}
+var dbDoc = null, saveT = null;
+function persist() {
+  S.upd = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  clearTimeout(saveT);
+  saveT = setTimeout(function () { if (dbDoc) { dbDoc.set(JSON.parse(JSON.stringify(S))).catch(function () {}); } }, 900);
+}
+function toast(msg) { var r = $("#toastroot"); r.innerHTML = '<div class="toast">' + esc(msg) + "</div>"; setTimeout(function () { r.innerHTML = ""; }, 2200); }
+
+var sampleNS = null;
+(async function initCaps() {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    var user = await window.claude.use("user");
+    var db = await window.claude.use("db");
+    window.claude.use("sample").then(function (s) { sampleNS = s; if (view.name === "tools") render(); }).catch(function () {});
+    if (db && user) {
+      var uid = await user.id();
+      if (uid) {
+        dbDoc = db.doc("data/users/" + uid + "/state/main");
+        var snap = await dbDoc.get();
+        if (snap.exists) {
+          var d = snap.data();
+          if (d && d.v === 1 && (d.upd || 0) > (S.upd || 0)) { S = Object.assign(blank(), JSON.parse(JSON.stringify(d))); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (!session) render(); }
+          else if (S.upd) { dbDoc.set(JSON.parse(JSON.stringify(S))).catch(function () {}); }
+        } else if (S.upd) { dbDoc.set(JSON.parse(JSON.stringify(S))).catch(function () {}); }
+      }
+    }
+  } catch (e) {}
+})();
+
+// ---------- répétition espacée (Leitner) ----------
+var INTERVAL = [0, 1, 2, 4, 8, 16];
+function record(id, ok, ms) {
+  var it = ITEMS[id], t = dkey();
+  var e = S.q[id] || { b: 0, d: t, n: 0, ok: 0 };
+  e.n++; if (ok) e.ok++;
+  e.b = ok ? Math.min(5, e.b + 1) : 1;
+  e.d = ok ? addDays(t, INTERVAL[e.b]) : t;
+  S.q[id] = e;
+  var tg = S.tags[it.m + "|" + it.tag] || { n: 0, ok: 0 }; tg.n++; if (ok) tg.ok++; S.tags[it.m + "|" + it.tag] = tg;
+  var d = S.days[t] || { n: 0, ok: 0, ms: 0, s: 0 }; d.n++; if (ok) d.ok++; d.ms += ms || 0; S.days[t] = d;
+  S.ms += ms || 0; S.nans++;
+}
+function dueIds() { var t = dkey(); return Object.keys(S.q).filter(function (id) { return ITEMS[id] && S.q[id].d <= t; }); }
+function streak() {
+  var t = dkey(), k = (S.days[t] && S.days[t].s) ? t : addDays(t, -1), n = 0;
+  while (S.days[k] && S.days[k].s) { n++; k = addDays(k, -1); }
+  return n;
+}
+function modProgress(m) {
+  var ls = F.lessons.filter(function (l) { return l.m === m; });
+  var rd = ls.filter(function (l) { return S.read[l.id]; }).length;
+  var qs = PRACTICE.filter(function (id) { return ITEMS[id].m === m; });
+  var ms = qs.filter(function (id) { return S.q[id] && S.q[id].b >= 3; }).length;
+  var seen = qs.filter(function (id) { return S.q[id]; });
+  var acc = seen.reduce(function (a, id) { return a + S.q[id].n; }, 0);
+  var ok = seen.reduce(function (a, id) { return a + S.q[id].ok; }, 0);
+  return { rd: rd, ls: ls.length, ms: ms, qs: qs.length, pct: Math.round(((rd / ls.length) + (ms / qs.length)) / 2 * 100), acc: acc ? Math.round(ok / acc * 100) : null };
+}
+
+// ---------- construction des séries ----------
+function build(opts) {
+  var r = rng(hash(opts.seed || String(Math.random())));
+  var pool = (opts.pool || PRACTICE).slice();
+  var n = opts.n, out = [];
+  var take = function (arr, max) { arr.forEach(function (id) { if (out.length < n && max-- > 0 && out.indexOf(id) < 0) out.push(id); }); };
+  var inPool = function (id) { return pool.indexOf(id) >= 0; };
+  var due = dueIds().filter(inPool).sort(function (a, b) { return S.q[a].b - S.q[b].b || r() - 0.5; });
+  take(due, opts.maxDue === undefined ? Math.ceil(n * 0.4) : opts.maxDue);
+  var weak = pool.filter(function (id) { var e = S.q[id]; return e && e.n >= 1 && e.ok / e.n < 0.6; });
+  take(shuffle(weak, r), Math.ceil(n * 0.2));
+  var byM = {};
+  shuffle(pool.filter(function (id) { return !S.q[id]; }), r).forEach(function (id) { (byM[ITEMS[id].m] = byM[ITEMS[id].m] || []).push(id); });
+  var ms = shuffle(Object.keys(byM), r), guard = 0;
+  while (out.length < n && guard++ < 400) { var any = false; ms.forEach(function (m) { if (out.length < n && byM[m].length) { var id = byM[m].shift(); if (out.indexOf(id) < 0) out.push(id); any = true; } }); if (!any) break; }
+  take(shuffle(pool, r), 999);
+  return shuffle(out, r);
+}
+function prepare(id) {
+  var b = ITEMS[id], it = Object.assign({}, b);
+  if (b.type === "tf") { it.opts = ["Vrai", "Faux"]; it.ans = b.v ? 0 : 1; }
+  else { var perm = shuffle([0, 1, 2, 3]); it.opts = perm.map(function (i) { return b.o[i]; }); it.ans = perm.indexOf(b.a); if (b.why) it.whyS = perm.map(function (i) { return b.why[i]; }); }
+  return it;
+}
+
+// ---------- session ----------
+var session = null, tick = null;
+function startSession(cfg) {
+  if (!cfg.ids.length) { toast("Rien à traiter pour le moment."); return; }
+  stopTick();
+  session = Object.assign({ i: 0, results: [], feedback: true, limit: 0, t0: Date.now(), tq: Date.now(), picked: null, done: false }, cfg);
+  session.items = cfg.ids.map(prepare);
+  session.left = session.limit;
+  view = { name: "session" };
+  if (session.limit) { tick = setInterval(onTick, 250); }
+  render();
+}
+function stopTick() { if (tick) { clearInterval(tick); tick = null; } }
+function fmtT(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + pad(s % 60); }
+function onTick() {
+  if (!session || session.done) { stopTick(); return; }
+  session.left = Math.max(0, session.limit - (Date.now() - session.t0) / 1000);
+  var el = $("#timer"); if (el) el.textContent = fmtT(session.left);
+  var bar = $("#tbar"); if (bar) bar.style.width = (session.left / session.limit * 100) + "%";
+  if (session.left <= 0) finishSession();
+}
+function answer(i) {
+  if (!session || session.done || session.picked !== null) return;
+  var it = session.items[session.i], ok = i === it.ans, ms = Date.now() - session.tq;
+  session.picked = i;
+  record(it.id, ok, ms);
+  session.results.push({ it: it, ok: ok, pick: i });
+  persist();
+  if (session.feedback) { render(); return; }
+  var btns = document.querySelectorAll("[data-a^=ans]"); if (btns[i]) btns[i].classList.add("flash");
+  setTimeout(function () { nextQ(); }, session.kind === "speed" ? 220 : 250);
+}
+function nextQ() {
+  if (!session) return;
+  if (session.kind === "speed" && session.i + 1 >= session.items.length) { session.items = session.items.concat(shuffle(PRACTICE.filter(function (id) { return ITEMS[id].type === "tf"; })).map(prepare)); }
+  if (session.i + 1 >= session.items.length) { finishSession(); return; }
+  session.i++; session.picked = null; session.tq = Date.now(); render();
+}
+function finishSession() {
+  if (!session || session.done) return;
+  session.done = true; stopTick();
+  var ok = session.results.filter(function (r) { return r.ok; }).length, t = dkey();
+  var d = S.days[t] || { n: 0, ok: 0, ms: 0, s: 0 }; d.s = (d.s || 0) + 1; S.days[t] = d;
+  session.score = ok; session.secs = Math.round((Date.now() - session.t0) / 1000);
+  if (session.kind === "daily") { var dd = S.daily[t] || { n: 0, best: 0 }; dd.n++; dd.best = Math.max(dd.best, Math.round(ok / session.items.length * 10)); S.daily[t] = dd; }
+  if (session.kind === "speed") { session.record = ok > S.speed.best; S.speed.best = Math.max(S.speed.best, ok); }
+  if (session.kind === "exam") { var pc = Math.round(ok / session.items.length * 100); session.record = pc > S.exam.best; S.exam.best = Math.max(S.exam.best, pc); }
+  if (session.kind === "case") { session.ids.forEach(function (id) { var r = session.results.filter(function (x) { return x.it.id === id; })[0]; if (r) S.cases[id] = r.ok ? 1 : 0; }); }
+  persist(); render();
+}
+function quitSession() { stopTick(); session = null; view = { name: "tab", tab: tab }; render(); }
+
+// ---------- glossaire ----------
+var GL = F.gloss;
+var formMap = {}, FORMS = [];
+GL.forEach(function (g, i) { g[0].split("|").forEach(function (f) { var n = norm(f); if (!(n in formMap)) formMap[n] = i; FORMS.push([f, i]); }); });
+FORMS.sort(function (a, b) { return b[0].length - a[0].length; });
+var reEsc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); };
+var GRE = new RegExp("(?<![\\p{L}\\p{N}])(" + FORMS.map(function (f) { return reEsc(f[0]); }).join("|") + ")(?![\\p{L}\\p{N}])", "giu");
+function allGloss() { return GL.concat(S.custom); }
+function markGloss(text, seen) {
+  return esc(text).replace(GRE, function (m) {
+    var idx = formMap[norm(m)]; if (idx === undefined || seen[idx]) return m; seen[idx] = 1;
+    return '<span class="gw" role="button" tabindex="0" data-a="gw:' + idx + '">' + m + '<i aria-hidden="true">i</i></span>';
+  });
+}
+function lookup(word) {
+  var n = norm(word); if (formMap[n] !== undefined) return GL[formMap[n]];
+  var cu = S.custom.filter(function (g) { return g[0].split("|").some(function (f) { return norm(f) === n; }); })[0]; if (cu) return cu;
+  if (n.length >= 4) { for (var i = 0; i < GL.length; i++) { var fs = GL[i][0].split("|"); for (var j = 0; j < fs.length; j++) { var toks = norm(fs[j]).split(/[\s-]+/); if (toks.indexOf(n) >= 0) return GL[i]; } } }
+  return null;
+}
+function wordAt(x, y) {
+  var node, off;
+  if (document.caretPositionFromPoint) { var p = document.caretPositionFromPoint(x, y); if (!p) return null; node = p.offsetNode; off = p.offset; }
+  else if (document.caretRangeFromPoint) { var r = document.caretRangeFromPoint(x, y); if (!r) return null; node = r.startContainer; off = r.startOffset; }
+  else return null;
+  if (!node || node.nodeType !== 3) return null;
+  var t = node.textContent, a = off, b = off, isW = function (c) { return /[\p{L}\p{N}'’-]/u.test(c); };
+  while (a > 0 && isW(t[a - 1])) a--; while (b < t.length && isW(t[b])) b++;
+  return t.slice(a, b).replace(/^['’-]+|['’-]+$/g, "");
+}
+var inMine = function (g) { return S.words.indexOf(g[1]) >= 0; };
+function glossCard(g, withBtn) {
+  return '<div class="col" style="gap:8px"><div class="row between" style="align-items:baseline"><h3 style="font-size:24px;font-weight:700">' + esc(g[1]) + '</h3></div>' +
+    '<div class="lang"><b>FR</b><span style="font-weight:600">' + esc(g[1]) + '</span></div>' +
+    '<div class="lang"><b>EN</b><span style="font-weight:600">' + esc(g[2]) + '</span></div>' +
+    '<div class="lang"><b>IT</b><span style="font-weight:600">' + esc(g[3]) + '</span></div>' +
+    '<p class="muted">' + esc(g[4]) + '</p>' +
+    (withBtn ? '<button class="btn ' + (inMine(g) ? "" : "primary") + ' block" data-a="mine:' + esc(g[1]) + '">' + (inMine(g) ? "Retirer de mes mots" : "Ajouter à mes mots") + "</button>" : "") + "</div>";
+}
+function openSheet(html) {
+  $("#sheetroot").innerHTML = '<div class="sheetbg" data-a="sheetbg"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>' + html + '<button class="btn block" data-a="sheetclose">Fermer</button></div></div>';
+}
+function closeSheet() { $("#sheetroot").innerHTML = ""; }
+function sheetUnknown(word) {
+  openSheet('<div class="col"><h3 style="font-size:22px">« ' + esc(word) + ' »</h3><p class="muted">Ce mot n\'est pas dans le glossaire de Folio.</p>' +
+    (sampleNS ? '<button class="btn primary block" data-a="claude:' + esc(word) + '">Demander à Claude</button>' : "") +
+    '<button class="btn block" data-a="godico:' + esc(word) + '">Chercher dans le dictionnaire</button><div id="claudeout"></div></div>');
+}
+async function askClaude(word, outSel) {
+  var out = $(outSel); if (!sampleNS) { out.innerHTML = '<p class="muted">Cette fonction n\'est pas disponible ici.</p>'; return; }
+  out.innerHTML = '<p class="muted">Claude traduit…</p>';
+  try {
+    var r = await sampleNS.json("Traduis le terme « " + word + " » (le terme peut être en français, en anglais ou en italien) dans le contexte du commerce, de la gestion et de la finance d'entreprise. Réponds uniquement par un objet JSON de la forme {\"fr\":\"...\",\"en\":\"...\",\"it\":\"...\",\"def\":\"...\"} où def est une définition courte en français, 20 mots maximum.");
+    if (!r || !r.fr) throw new Error("vide");
+    lastAsk = [norm(word) + "|" + norm(r.fr), String(r.fr), String(r.en || ""), String(r.it || ""), String(r.def || "")];
+    out.innerHTML = '<div class="card">' + glossCard(lastAsk, false) + '<button class="btn primary block" style="margin-top:10px" data-a="savecustom">Ajouter à mes mots</button></div>';
+  } catch (e) { out.innerHTML = '<p class="muted">Impossible de traduire pour le moment' + (e && e.code === "not_granted" ? " (autorisation refusée)." : ".") + "</p>"; }
+}
+var lastAsk = null;
+
+// ---------- navigation ----------
+var tab = "home", view = { name: "tab", tab: "home" };
+var TABS = [["home", "Aujourd'hui", "home"], ["cours", "Cours", "book"], ["pratique", "Pratique", "bolt"], ["outils", "Outils", "tools"], ["progres", "Progrès", "chart"]];
+var flt = "all", tool = "dico", cmode = "simple", D = { q: "", lang: "all", mine: false }, CALC = { e: "", r: "" };
+function go(t) { tab = t; view = { name: "tab", tab: t }; try { history.replaceState(null, "", "#" + (t === "home" ? "accueil" : t)); } catch (e) {} render(); window.scrollTo(0, 0); }
+
+function renderTabs() {
+  $("#tabs .inner").innerHTML = TABS.map(function (t) { return '<button data-a="tab:' + t[0] + '" class="' + (tab === t[0] ? "on" : "") + '" ' + (tab === t[0] ? 'aria-current="page"' : "") + ">" + svg(t[2]) + t[1] + "</button>"; }).join("");
+}
+function render() {
+  var full = view.name !== "tab";
+  document.body.classList.toggle("full", full);
+  var app = $("#app");
+  if (view.name === "session") app.innerHTML = vSession();
+  else if (view.name === "read") app.innerHTML = vRead();
+  else app.innerHTML = ({ home: vHome, cours: vCours, pratique: vPratique, outils: vOutils, progres: vProgres })[tab]();
+  renderTabs();
+  if (view.name === "tab" && tab === "outils") { if (tool === "dico") updDico(); else updCalc(); }
+}
+
+// ---------- accueil ----------
+function frDate() { return new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }); }
+function todayLesson() {
+  var un = F.lessons.filter(function (l) { return !S.read[l.id]; });
+  var pool = un.length ? un : F.lessons;
+  return pool[hash(dkey()) % pool.length];
+}
+function vHome() {
+  var t = dkey(), dn = S.daily[t], due = dueIds().length, st = streak(), sess = (S.days[t] && S.days[t].s) || 0;
+  var l = todayLesson();
+  return '<div class="row between"><div class="row">' + LOGO + '<div><div class="eyebrow">' + esc(frDate()) + '</div><h1 class="title" style="font-size:26px">Folio</h1></div></div>' +
+    '<div class="card" style="padding:8px 12px;text-align:right"><div class="timer num" style="font-size:20px;line-height:1">' + st + ' j</div><div class="small muted">de suite</div></div></div>' +
+    '<section class="hero"><div class="row between"><span class="eyebrow">Test du jour</span><span class="pill num">10 questions</span></div>' +
+    '<h2>' + (dn ? "Terminé : " + dn.best + " sur 10. Une autre série ?" : "Un mélange des 4 modules, avec vos questions à revoir") + "</h2>" +
+    '<button class="btn onhero block" data-a="daily">' + (dn ? "Faire une autre série" : "Commencer le test") + "</button></section>" +
+    '<div class="card row between"><div class="col" style="gap:4px"><b>Objectif du jour : 3 séries</b><span class="small muted">' + Math.min(sess, 3) + " sur 3" + (sess >= 3 ? ". Objectif atteint." : "") + '</span></div><div class="dots" aria-hidden="true">' + [0, 1, 2].map(function (i) { return '<i class="' + (sess > i ? "on" : "") + '"></i>'; }).join("") + "</div></div>" +
+    '<div class="grid2"><button class="card cardbtn" data-a="speed"><span class="pill acc" style="align-self:flex-start">Speed test</span><b style="font-size:16px">60 secondes</b><span class="small muted">Record : ' + S.speed.best + "</span></button>" +
+    '<button class="card cardbtn" data-a="review"><span class="pill ' + (due ? "acc" : "good") + '" style="align-self:flex-start">Révision</span><b style="font-size:16px">' + (due ? due + " à revoir" : "Tout est à jour") + '</b><span class="small muted">' + (due ? "Dues aujourd'hui" : "Revenez demain") + "</span></button></div>" +
+    '<button class="card cardbtn" data-a="lesson:' + l.id + '"><div class="row between"><span class="eyebrow">Lecture du jour · ' + l.min + ' min</span><span class="pill ' + (l.k === "univ" ? "" : "acc") + '">' + (l.k === "univ" ? "Université" : "Terrain") + '</span></div><b style="font-family:var(--display);font-size:18px;line-height:1.25">' + esc(l.t) + '</b><span class="small muted">' + esc(MOD[l.m].n) + "</span></button>" +
+    '<div class="col"><div class="row between"><h2 class="h2">Parcours</h2><span class="small muted">4 modules</span></div>' + F.modules.map(function (m) { var p = modProgress(m.id); return '<button class="col" style="gap:6px;background:none;border:0;padding:0;text-align:left" data-a="mod:' + m.id + '"><div class="row between"><b style="font-weight:500">' + esc(m.n) + '</b><span class="num muted small">' + p.pct + ' %</span></div><div class="bar"><i class="d" style="width:' + p.pct + '%"></i></div><span class="small muted">' + p.rd + "/" + p.ls + " leçons · " + p.ms + "/" + p.qs + " questions maîtrisées</span></button>"; }).join("") + "</div>";
+}
+
+// ---------- cours ----------
+function vCours() {
+  var ls = F.lessons.filter(function (l) { return flt === "all" || (flt === "unread" ? !S.read[l.id] : l.k === flt); });
+  var chips = [["all", "Tous"], ["univ", "Université"], ["terrain", "Terrain"], ["unread", "Non lus"]];
+  var n = F.lessons.filter(function (l) { return S.read[l.id]; }).length;
+  return '<div class="col" style="gap:4px"><div class="eyebrow">' + F.lessons.length + " lectures · " + n + ' lues</div><h1 class="title">Cours</h1></div>' +
+    '<p class="muted small">« Université » : synthèses des cadres enseignés. « Terrain » : pratiques courantes des professionnels.</p>' +
+    '<div class="chips">' + chips.map(function (c) { return '<button class="chip ' + (flt === c[0] ? "on" : "") + '" data-a="flt:' + c[0] + '">' + c[1] + "</button>"; }).join("") + "</div>" +
+    (ls.length ? F.modules.map(function (m) {
+      var mls = ls.filter(function (l) { return l.m === m.id; }); if (!mls.length) return "";
+      return '<div class="col"><div class="eyebrow">' + esc(m.n) + "</div>" + mls.map(function (l) {
+        return '<button class="card cardbtn" data-a="lesson:' + l.id + '"><div class="row between"><span class="pill ' + (l.k === "univ" ? "" : "acc") + '">' + (l.k === "univ" ? "Université" : "Terrain") + '</span><span class="small ' + (S.read[l.id] ? "" : "muted") + '" style="' + (S.read[l.id] ? "color:var(--good);font-weight:600" : "") + '">' + (S.read[l.id] ? "Lu" : l.min + " min") + '</span></div><b style="font-size:16px;line-height:1.3">' + esc(l.t) + '</b><span class="small muted">' + l.ch.length + " chapitres</span></button>";
+      }).join("") + "</div>";
+    }).join("") : '<p class="empty">Aucune lecture dans ce filtre.</p>');
+}
+function vRead() {
+  var l = F.lessons.filter(function (x) { return x.id === view.id; })[0], seen = {};
+  var chs = l.ch.map(function (c) {
+    return '<section class="ch"><h2 class="h2">' + esc(c.h) + "</h2>" +
+      (c.p || []).map(function (p) { return "<p>" + markGloss(p, seen) + "</p>"; }).join("") +
+      (c.ul ? "<ul>" + c.ul.map(function (u) { return "<li>" + markGloss(u, seen) + "</li>"; }).join("") + "</ul>" : "") +
+      (c.ex ? '<div class="note"><span class="eyebrow">Exemple</span><p>' + markGloss(c.ex, seen) + "</p></div>" : "") + "</section>";
+  }).join("");
+  return '<div class="row between"><button class="iconbtn" data-a="leave" aria-label="Retour aux cours">' + svg("back") + '</button><span class="pill">' + esc(MOD[l.m].n) + "</span></div>" +
+    '<div class="col" style="gap:8px"><div class="row" style="gap:8px"><span class="pill ' + (l.k === "univ" ? "" : "acc") + '">' + (l.k === "univ" ? "Université" : "Terrain") + '</span><span class="small muted">Lecture ' + l.min + ' min</span></div><h1 class="title" style="font-size:26px;line-height:1.15">' + esc(l.t) + "</h1></div>" +
+    '<div class="card row" style="gap:10px;padding:10px 14px"><span class="gw" style="padding:0"><i style="margin:0" aria-hidden="true">i</i></span><span class="small muted">Touchez un mot souligné, ou n\'importe quel mot, pour sa traduction.</span></div>' +
+    '<div class="read col" style="gap:20px" id="readbody">' + chs + "</div>" +
+    '<div class="card col"><div class="eyebrow">L\'essentiel</div><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">' + l.key.map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("") + "</ul></div>" +
+    '<div class="foot"><div class="inner"><button class="btn" style="flex:1" data-a="finread:' + l.id + '">' + (S.read[l.id] ? "Retour" : "Marquer comme lu") + '</button><button class="btn primary" style="flex:2" data-a="minquiz:' + l.id + '">Mini-quiz · 5 questions</button></div></div>';
+}
+
+// ---------- pratique ----------
+function vPratique() {
+  var due = dueIds().length;
+  return '<div class="col" style="gap:4px"><div class="eyebrow">Entraînement</div><h1 class="title">Pratique</h1></div>' +
+    '<div class="grid2"><button class="card cardbtn" data-a="quick"><span class="pill" style="align-self:flex-start">5 questions</span><b>Série rapide</b><span class="small muted">3 minutes</span></button>' +
+    '<button class="card cardbtn" data-a="speed"><span class="pill acc" style="align-self:flex-start">60 s</span><b>Speed test</b><span class="small muted">Record : ' + S.speed.best + "</span></button></div>" +
+    '<button class="card cardbtn" data-a="review"><div class="row between"><b>Révision espacée</b><span class="pill ' + (due ? "acc" : "good") + '">' + (due ? due + " à revoir" : "À jour") + '</span></div><span class="small muted">Les questions ratées reviennent après 1, 2, 4, 8 puis 16 jours.</span></button>' +
+    '<div class="col"><h2 class="h2">Quiz par module</h2>' + F.modules.map(function (m) { var p = modProgress(m.id); return '<button class="card cardbtn" data-a="mquiz:' + m.id + '"><div class="row between"><b>' + esc(m.n) + '</b><span class="small muted num">' + (p.acc === null ? "Pas commencé" : p.acc + " % de réussite") + '</span></div><span class="small muted">' + esc(m.s) + "</span></button>"; }).join("") + "</div>" +
+    '<div class="col"><div class="row between"><h2 class="h2">Mises en situation</h2><span class="small muted">' + Object.keys(S.cases).length + "/" + F.cases.length + "</span></div>" + F.cases.map(function (c, i) { var r = S.cases["c" + i]; return '<button class="card cardbtn" data-a="case:' + i + '"><div class="row between"><span class="pill">' + esc(MOD[c.m].n) + '</span><span class="small" style="' + (r === 1 ? "color:var(--good)" : r === 0 ? "color:var(--bad)" : "color:var(--muted)") + ';font-weight:600">' + (r === 1 ? "Réussi" : r === 0 ? "À refaire" : "Nouveau") + "</span></div><b>" + esc(c.t) + "</b></button>"; }).join("") + "</div>" +
+    '<button class="hero" style="border:0;text-align:left;width:100%" data-a="exam"><span class="eyebrow">Examen blanc</span><h2>10 questions et 3 mises en situation en 20 minutes</h2><span class="small" style="opacity:.9">Corrections à la fin. Meilleur score : ' + (S.exam.best ? S.exam.best + " %" : "aucun") + "</span></button>";
+}
+
+// ---------- session UI ----------
+function vSession() {
+  var s = session;
+  if (s.done) return vResults();
+  var it = s.items[s.i], isTf = it.type === "tf", isCase = it.type === "case", shown = s.picked !== null && s.feedback;
+  var head;
+  if (s.kind === "speed") {
+    head = '<div class="row between"><button class="iconbtn" data-a="quit" aria-label="Arrêter">' + svg("close") + '</button><span class="eyebrow">Speed test · Vrai ou faux</span><span style="width:34px"></span></div>' +
+      '<div class="bigtimer timer" id="timer">' + fmtT(s.left) + '</div><div class="bar thick"><i id="tbar" style="width:' + (s.left / s.limit * 100) + '%;background:var(--accent)"></i></div>' +
+      '<div class="grid3"><div class="card stat"><span class="small muted">Score</span><b class="num">' + s.results.filter(function (r) { return r.ok; }).length + '</b></div><div class="card stat"><span class="small muted">Répondues</span><b class="num">' + s.results.length + '</b></div><div class="card stat"><span class="small muted">Record</span><b class="num">' + S.speed.best + "</b></div></div>";
+  } else {
+    head = '<div class="row"><button class="iconbtn" data-a="quit" aria-label="Quitter">' + svg("close") + '</button><div class="bar thick" style="flex:1"><i style="width:' + (s.i / s.items.length * 100) + '%"></i></div><span class="small muted num" style="font-weight:600">' + (s.i + 1) + " / " + s.items.length + "</span>" + (s.limit ? '<span class="pill acc timer" id="timer">' + fmtT(s.left) + "</span>" : "") + "</div>";
+  }
+  var body = '<div class="col" style="gap:10px"><div class="row" style="gap:8px"><span class="pill">' + esc(MOD[it.m].n) + '</span><span class="small muted">' + esc(it.tag) + "</span></div>";
+  if (isCase) body += '<div class="card col"><b style="font-family:var(--display);font-size:17px">' + esc(it.t) + "</b><p>" + esc(it.ctx) + "</p></div><h2 style=\"font-size:19px;line-height:1.3\">" + esc(it.q) + "</h2>";
+  else body += '<h2 style="font-size:' + (s.kind === "speed" ? 28 : 21) + 'px;line-height:1.25;font-weight:600">' + esc(it.q) + "</h2>";
+  body += "</div>";
+  var opts;
+  if (isTf) {
+    opts = '<div class="tfrow">' + it.opts.map(function (o, i) { return '<button class="tfbtn ' + (i === 0 ? "v" : "f") + '" data-a="ans:' + i + '" ' + (s.picked !== null ? "disabled" : "") + ">" + o.toUpperCase() + "</button>"; }).join("") + "</div>";
+    if (shown) opts += '<div class="card" style="border:2px solid var(--' + (s.results[s.results.length - 1].ok ? "good" : "bad") + ')"><b>' + (s.results[s.results.length - 1].ok ? "Bonne réponse." : "Mauvaise réponse. C'était " + it.opts[it.ans].toLowerCase() + ".") + "</b></div>";
+  } else {
+    opts = '<div class="col" style="gap:8px">' + it.opts.map(function (o, i) {
+      var cls = "";
+      if (shown) cls = i === it.ans ? "ok" : (i === s.picked ? "ko" : ""); else if (s.picked === i) cls = "sel";
+      return '<button class="opt ' + cls + '" data-a="ans:' + i + '" ' + (s.picked !== null ? "disabled" : "") + '><span class="k">' + (shown && i === it.ans ? svg("check", 16) : shown && i === s.picked ? svg("close", 16) : "ABCD"[i]) + '</span><span class="t">' + esc(o) + "</span></button>";
+    }).join("") + "</div>";
+    if (isCase && !shown) opts = '<div class="field"><label for="why">Votre justification en 2 lignes (facultatif)</label><textarea id="why" class="input" rows="2"></textarea></div>' + opts;
+  }
+  var fb = "";
+  if (shown) {
+    var ok = s.results[s.results.length - 1].ok;
+    if (isCase) fb = '<div class="card col"><b>' + (ok ? "Bonne réponse." : "Pas tout à fait.") + "</b>" + it.opts.map(function (o, i) { return '<p class="small"><b>' + "ABCD"[i] + ".</b> " + esc(it.whyS[i]) + "</p>"; }).join("") + '<div class="note"><span class="eyebrow">Réponse modèle</span><p>' + esc(it.model) + "</p></div></div>";
+    else if (!isTf) fb = '<div class="card col"><b style="color:var(--' + (ok ? "good" : "bad") + ')">' + (ok ? "Bonne réponse." : "Pas tout à fait.") + "</b><p>" + esc(it.e) + "</p></div>";
+    else fb = '<div class="card"><p>' + esc(it.e) + "</p></div>";
+  }
+  var foot = shown ? '<div class="foot"><div class="inner"><button class="btn primary block" data-a="next">' + (s.i + 1 >= s.items.length ? "Voir le résultat" : "Question suivante") + "</button></div></div>" : "";
+  return head + body + opts + fb + foot;
+}
+function vResults() {
+  var s = session, n = s.results.length, ok = s.score, pc = n ? Math.round(ok / n * 100) : 0;
+  var msg = s.kind === "speed" ? (s.record ? "Nouveau record !" : "Record à battre : " + S.speed.best) : pc >= 80 ? "Très solide." : pc >= 60 ? "Bien, encore un effort." : "À retravailler : les erreurs reviendront en révision.";
+  var miss = s.results.filter(function (r) { return !r.ok; });
+  var mods = {}; s.results.forEach(function (r) { var m = mods[r.it.m] = mods[r.it.m] || { n: 0, ok: 0 }; m.n++; if (r.ok) m.ok++; });
+  return '<div class="hero" style="text-align:center;align-items:center"><span class="eyebrow">' + esc(s.title) + '</span><div class="timer" style="font-size:64px;line-height:1">' + (s.kind === "speed" ? ok : ok + "/" + n) + '</div><h2>' + msg + '</h2><span class="small num" style="opacity:.9">' + (s.kind === "speed" ? "bonnes réponses en 60 s sur " + n : pc + " % en " + fmtT(s.secs)) + (s.kind === "exam" && s.record ? " · nouveau meilleur score" : "") + "</span></div>" +
+    (Object.keys(mods).length > 1 ? '<div class="card col">' + Object.keys(mods).map(function (m) { return '<div class="row between"><span>' + esc(MOD[m].n) + '</span><b class="num">' + mods[m].ok + "/" + mods[m].n + "</b></div>"; }).join("") + "</div>" : "") +
+    (miss.length ? '<div class="col"><h2 class="h2">À revoir (' + miss.length + ")</h2>" + miss.map(function (r) { var it = r.it; return '<div class="card col" style="gap:6px"><b>' + esc(it.type === "case" ? it.t : it.q) + '</b><p class="small"><span style="color:var(--good);font-weight:600">Réponse : </span>' + esc(it.opts[it.ans]) + "</p><p class=\"small muted\">" + esc(it.type === "case" ? it.model : it.e) + "</p></div>"; }).join("") + "</div>" : "") +
+    '<div class="foot"><div class="inner"><button class="btn" style="flex:1" data-a="quit">Terminer</button><button class="btn primary" style="flex:1" data-a="again">Rejouer</button></div></div>';
+}
+function launch(kind) {
+  var t = dkey(), c = { kind: kind };
+  if (kind === "daily") { c.title = "Test du jour"; c.ids = build({ n: 10, seed: t + "#" + ((S.daily[t] && S.daily[t].n) || 0) + "#" + Date.now() % 997 }); }
+  else if (kind === "quick") { c.title = "Série rapide"; c.ids = build({ n: 5, seed: "q" + Date.now() }); }
+  else if (kind === "review") { c.title = "Révision espacée"; c.ids = shuffle(dueIds().filter(function (id) { return ITEMS[id].type !== "case"; })).slice(0, 15); }
+  else if (kind === "speed") { c.title = "Speed test"; c.limit = 60; c.feedback = false; c.ids = shuffle(PRACTICE.filter(function (id) { return ITEMS[id].type === "tf"; })); }
+  else if (kind === "exam") {
+    c.title = "Examen blanc"; c.limit = 1200; c.feedback = false;
+    var q = F.modules.reduce(function (a, m, i) { return a.concat(shuffle(PRACTICE.filter(function (id) { return ITEMS[id].type === "qcm" && ITEMS[id].m === m.id; })).slice(0, [3, 3, 2, 2][i])); }, []);
+    c.ids = shuffle(q).concat(shuffle(IDS.filter(function (id) { return ITEMS[id].type === "case"; })).slice(0, 3));
+  }
+  lastKind = c; startSession(c);
+}
+var lastKind = null;
+
+// ---------- outils : dictionnaire ----------
+function dicoResults() {
+  var q = norm(D.q.trim()), list = allGloss().slice().sort(function (a, b) { return a[1].localeCompare(b[1], "fr"); });
+  if (D.mine) list = list.filter(inMine);
+  if (q) list = list.filter(function (g) {
+    var f = { fr: g[0] + " " + g[1], en: g[2], it: g[3] };
+    var txt = D.lang === "all" ? f.fr + " " + f.en + " " + f.it : f[D.lang];
+    return norm(txt).indexOf(q) >= 0;
+  });
+  return list;
+}
+function updDico() {
+  var box = $("#dlist"); if (!box) return;
+  var list = dicoResults(), q = D.q.trim();
+  box.innerHTML = (list.length ? list.slice(0, 60).map(function (g) { return '<div class="card">' + glossCard(g, true) + "</div>"; }).join("") + (list.length > 60 ? '<p class="small muted" style="text-align:center">Affinez la recherche pour voir les ' + (list.length - 60) + " autres.</p>" : "") :
+    '<div class="empty">' + (D.mine ? "Vous n'avez pas encore ajouté de mot." : "Aucun résultat pour « " + esc(q) + " ».") + "</div>" + (q && sampleNS ? '<button class="btn primary block" data-a="claude2:' + esc(q) + '">Demander à Claude</button><div id="claudeout2" style="margin-top:10px"></div>' : ""));
+}
+function vOutils() {
+  var head = '<div class="col" style="gap:4px"><div class="eyebrow">Français · anglais · italien</div><h1 class="title">Outils</h1></div><div class="seg"><button data-a="tool:dico" class="' + (tool === "dico" ? "on" : "") + '">Dictionnaire</button><button data-a="tool:calc" class="' + (tool === "calc" ? "on" : "") + '">Calculatrice</button></div>';
+  if (tool === "dico") {
+    var langs = [["all", "Tous"], ["fr", "FR"], ["en", "EN"], ["it", "IT"]];
+    return head + '<div class="field"><label for="dq" class="eyebrow">Mot ou expression</label><input id="dq" class="input" type="search" autocomplete="off" placeholder="prospection, pricing, margine…" value="' + esc(D.q) + '"></div>' +
+      '<div class="chips">' + langs.map(function (l) { return '<button class="chip ' + (D.lang === l[0] ? "on" : "") + '" data-a="dl:' + l[0] + '">' + l[1] + "</button>"; }).join("") + '<button class="chip ' + (D.mine ? "on" : "") + '" data-a="dmine">Mes mots (' + S.words.length + ')</button></div><div id="dlist" class="col"></div>';
+  }
+  var modes = [["simple", "Simple"], ["marge", "Marge"], ["seuil", "Seuil de rentabilité"], ["roi", "ROI"], ["conv", "FCFA ⇄ €"]];
+  return head + '<div class="chips">' + modes.map(function (m) { return '<button class="chip ' + (cmode === m[0] ? "on" : "") + '" data-a="cm:' + m[0] + '">' + m[1] + "</button>"; }).join("") + '</div><div id="calcbox" class="col" style="gap:14px">' + calcShell() + "</div>";
+}
+
+// ---------- outils : calculatrice ----------
+function calcShell() {
+  var fld = function (id, label, val, ph) { return '<div class="field"><label for="' + id + '">' + label + '</label><input id="' + id + '" data-calc="1" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="' + (ph || "") + '" value="' + (val || "") + '"></div>'; };
+  if (cmode === "simple") return '<div class="disp"><div class="e" id="ce"></div><div class="r" id="cr">0</div></div><div class="keys">' + keypad() + "</div>";
+  if (cmode === "marge") return '<div class="grid2">' + fld("c1", "Prix d'achat", "1 200 000") + fld("c2", "Prix de vente", "1 560 000") + "</div>" + fld("c3", "Taux de marque visé (%), facultatif", "", "ex. 30") + '<div class="result" id="cout"></div><div class="note"><span class="eyebrow">Formules</span><span>Taux de marge = (vente − achat) ÷ achat</span><span>Taux de marque = (vente − achat) ÷ vente</span></div>';
+  if (cmode === "seuil") return fld("c1", "Charges fixes de la période (FCFA)", "600 000") + '<div class="grid2">' + fld("c2", "Prix de vente unitaire", "50 000") + fld("c3", "Coût variable unitaire", "30 000") + '</div><div class="result" id="cout"></div><div class="note"><span class="eyebrow">Formule</span><span>Seuil = charges fixes ÷ (prix de vente − coût variable)</span></div>';
+  if (cmode === "roi") return '<div class="grid2">' + fld("c1", "Capital investi", "1 000 000") + fld("c2", "Valeur finale", "1 250 000") + "</div>" + fld("c3", "Gain net par mois, facultatif", "", "pour le délai de récupération") + '<div class="result" id="cout"></div><div class="note"><span class="eyebrow">Formule</span><span>ROI = (valeur finale − capital investi) ÷ capital investi</span></div>';
+  return '<div class="seg"><button data-a="cdir:f2e" class="' + (CALC.dir !== "e2f" ? "on" : "") + '">FCFA vers €</button><button data-a="cdir:e2f" class="' + (CALC.dir === "e2f" ? "on" : "") + '">€ vers FCFA</button></div>' + fld("c1", "Montant", "1 000 000") + '<div class="result" id="cout"></div><p class="small muted">Parité fixe : 1 € = 655,957 FCFA (franc CFA de l\'Afrique de l\'Ouest).</p>';
+}
+function keypad() {
+  var ks = [["C", "op"], ["⌫", "op"], ["%", "op"], ["÷", "op"], ["7"], ["8"], ["9"], ["×", "op"], ["4"], ["5"], ["6"], ["−", "op"], ["1"], ["2"], ["3"], ["+", "op"], ["0"], [","], ["="], ["", "hide"]];
+  return ks.filter(function (k) { return k[1] !== "hide"; }).map(function (k) {
+    var span = k[0] === "=" ? ' style="grid-column: span 2"' : "";
+    return '<button class="key ' + (k[1] || "") + (k[0] === "=" ? " eq" : "") + '" data-a="ck:' + k[0] + '"' + span + ">" + k[0] + "</button>";
+  }).join("");
+}
+function parseNum(s) { if (s === undefined || s === null) return null; s = String(s).replace(/[\s\u00a0\u202f]/g, "").replace(",", "."); if (s === "") return null; var v = Number(s); return isFinite(v) ? v : null; }
+function evalExpr(str) {
+  var s = str.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/,/g, "."), i = 0;
+  function peek() { return s[i]; }
+  function num() { var st = i; while (i < s.length && /[0-9.]/.test(s[i])) i++; if (st === i) throw 0; var v = parseFloat(s.slice(st, i)); if (isNaN(v)) throw 0; while (peek() === "%") { i++; v = v / 100; } return v; }
+  function un() { if (peek() === "-") { i++; return -un(); } return num(); }
+  function term() { var v = un(); while (peek() === "*" || peek() === "/") { var o = s[i++], r = un(); v = o === "*" ? v * r : v / r; } return v; }
+  function expr() { var v = term(); while (peek() === "+" || peek() === "-") { var o = s[i++], r = term(); v = o === "+" ? v + r : v - r; } return v; }
+  var v = expr(); if (i !== s.length) throw 0; if (!isFinite(v)) throw 0; return v;
+}
+function calcKey(k) {
+  var e = CALC.e;
+  if (k === "C") { CALC.e = ""; CALC.r = ""; }
+  else if (k === "⌫") { CALC.e = e.slice(0, -1); }
+  else if (k === "=") { try { var v = evalExpr(e || "0"); CALC.r = nf.format(+v.toPrecision(12)); CALC.e = String(+v.toPrecision(12)).replace(".", ","); CALC.fin = true; } catch (x) { CALC.r = "Erreur"; } }
+  else {
+    if (CALC.fin && /[0-9,]/.test(k)) { e = ""; } CALC.fin = false;
+    if (/[+−×÷]/.test(k) && !e && k !== "−") return;
+    if (/[+−×÷]/.test(k) && /[+−×÷]$/.test(e)) e = e.slice(0, -1);
+    CALC.e = e + k;
+    try { CALC.r = nf.format(+evalExpr(CALC.e).toPrecision(12)); } catch (x) { CALC.r = ""; }
+  }
+  updCalc();
+}
+function updCalc() {
+  if (cmode === "simple") { var ce = $("#ce"), cr = $("#cr"); if (ce) { ce.textContent = CALC.e || " "; cr.textContent = CALC.r || "0"; } return; }
+  var o = $("#cout"); if (!o) return;
+  var v = function (id) { var el = $("#" + id); return el ? parseNum(el.value) : null; };
+  var f0 = function (x) { return nf0.format(x); }, h = "";
+  var a = v("c1"), b = v("c2"), c = v("c3");
+  if (cmode === "marge") {
+    if (a === null || b === null || a <= 0 || b <= 0) h = '<span>Saisissez un prix d\'achat et un prix de vente.</span>';
+    else { var g = b - a; h = '<div><div class="eyebrow" style="opacity:.85;color:inherit">Marge brute</div><div class="big num">' + f0(g) + ' FCFA</div><div class="small num" style="opacity:.9">environ ' + f0(g / 655.957) + ' € (1 € = 655,957 FCFA)</div></div><div class="grid2"><div class="cell"><span class="small">Taux de marge</span><b class="num">' + nf.format(g / a * 100) + ' %</b></div><div class="cell"><span class="small">Taux de marque</span><b class="num">' + nf.format(g / b * 100) + " %</b></div></div>";
+      if (c !== null && c > 0 && c < 100) h += '<div class="cell"><span class="small">Prix de vente pour un taux de marque de ' + nf.format(c) + ' %</span><b class="num">' + f0(a / (1 - c / 100)) + " FCFA</b></div>"; }
+  } else if (cmode === "seuil") {
+    if (a === null || b === null || c === null || a < 0) h = "<span>Saisissez les trois valeurs.</span>";
+    else if (b <= c) h = "<span>Le prix de vente doit dépasser le coût variable pour dégager une marge.</span>";
+    else { var mu = b - c, q = Math.ceil(a / mu); h = '<div><div class="eyebrow" style="opacity:.85;color:inherit">Seuil de rentabilité</div><div class="big num">' + f0(q) + ' unités</div></div><div class="grid2"><div class="cell"><span class="small">Marge unitaire</span><b class="num">' + f0(mu) + '</b></div><div class="cell"><span class="small">Chiffre d\'affaires seuil</span><b class="num">' + f0(q * b) + "</b></div></div>"; }
+  } else if (cmode === "roi") {
+    if (a === null || b === null || a <= 0) h = "<span>Saisissez le capital investi et la valeur finale.</span>";
+    else { var gn = b - a; h = '<div><div class="eyebrow" style="opacity:.85;color:inherit">ROI</div><div class="big num">' + nf.format(gn / a * 100) + ' %</div></div><div class="grid2"><div class="cell"><span class="small">Gain net</span><b class="num">' + f0(gn) + '</b></div><div class="cell"><span class="small">Délai de récupération</span><b class="num">' + (c && c > 0 ? nf.format(a / c) + " mois" : "—") + "</b></div></div>"; }
+  } else {
+    if (a === null) h = "<span>Saisissez un montant.</span>";
+    else if (CALC.dir === "e2f") h = '<div class="big num">' + f0(a * 655.957) + ' FCFA</div><div class="small" style="opacity:.9">pour ' + nf.format(a) + " €</div>";
+    else h = '<div class="big num">' + nf.format(a / 655.957) + ' €</div><div class="small" style="opacity:.9">pour ' + f0(a) + " FCFA</div>";
+  }
+  o.innerHTML = h;
+}
+
+// ---------- progrès ----------
+var LEVELS = [[0, "Débutant"], [25, "Apprenti"], [100, "Analyste"], [250, "Consultant"], [500, "Expert"]];
+function vProgres() {
+  var tot = Object.keys(S.days).reduce(function (a, k) { return a + S.days[k].n; }, 0), ok = Object.keys(S.days).reduce(function (a, k) { return a + S.days[k].ok; }, 0);
+  var li = 0; LEVELS.forEach(function (l, i) { if (ok >= l[0]) li = i; });
+  var nxt = LEVELS[li + 1], pct = nxt ? Math.round((ok - LEVELS[li][0]) / (nxt[0] - LEVELS[li][0]) * 100) : 100;
+  var days = [], i; for (i = 6; i >= 0; i--) days.push(addDays(dkey(), -i));
+  var mx = Math.max.apply(null, days.map(function (k) { return (S.days[k] && S.days[k].n) || 0; }).concat([1]));
+  var wl = ["D", "L", "M", "M", "J", "V", "S"];
+  var tg = Object.keys(S.tags).map(function (k) { var t = S.tags[k]; return { m: k.split("|")[0], tag: k.split("|")[1], n: t.n, p: Math.round(t.ok / t.n * 100) }; }).filter(function (t) { return t.n >= 2; }).sort(function (a, b) { return a.p - b.p; }).slice(0, 6);
+  return '<div class="col" style="gap:4px"><div class="eyebrow">Niveau : ' + LEVELS[li][1] + '</div><h1 class="title">Progrès</h1></div>' +
+    '<div class="card col"><div class="row between"><b>' + LEVELS[li][1] + '</b><span class="small muted">' + (nxt ? "Prochain : " + nxt[1] + " à " + nxt[0] + " bonnes réponses" : "Niveau maximal") + '</span></div><div class="bar thick"><i class="d" style="width:' + pct + '%"></i></div><span class="small muted num">' + ok + " bonnes réponses au total</span></div>" +
+    '<div class="grid3"><div class="card stat"><span class="small muted">Précision</span><b class="num">' + (tot ? Math.round(ok / tot * 100) : 0) + ' %</b></div><div class="card stat"><span class="small muted">Temps moyen</span><b class="num">' + (S.nans ? nf.format(S.ms / S.nans / 1000) : "0") + ' s</b></div><div class="card stat"><span class="small muted">Questions</span><b class="num">' + tot + "</b></div></div>" +
+    '<div class="card col"><div class="row between"><h2 class="h2">7 derniers jours</h2><span class="small muted">Questions par jour</span></div><div class="bars">' + days.map(function (k, j) { var n = (S.days[k] && S.days[k].n) || 0; return '<i class="' + (j === 6 ? "today" : "") + '" style="height:' + Math.max(3, n / mx * 100) + '%" title="' + n + '"></i>'; }).join("") + '</div><div class="days">' + days.map(function (k) { var p = k.split("-"); return "<span>" + wl[new Date(+p[0], +p[1] - 1, +p[2]).getDay()] + "</span>"; }).join("") + "</div></div>" +
+    '<div class="col"><div class="row between"><h2 class="h2">À renforcer</h2><span class="small muted">Taux de réussite</span></div>' + (tg.length ? tg.map(function (t) { var c = t.p < 50 ? "bad" : t.p < 75 ? "accent" : "good"; return '<div class="card col" style="gap:8px"><div class="row between"><span style="font-weight:500">' + esc(t.tag) + ' <span class="small muted">· ' + esc(MOD[t.m].n) + '</span></span><b class="num" style="color:var(--' + c + ')">' + t.p + ' %</b></div><div class="bar"><i style="width:' + t.p + '%;background:var(--' + c + ')"></i></div></div>'; }).join("") : '<p class="empty">Répondez à quelques questions : vos points faibles apparaîtront ici.</p>') + "</div>" +
+    '<div class="col"><h2 class="h2">Modules</h2>' + F.modules.map(function (m) { var p = modProgress(m.id); return '<div class="card col" style="gap:6px"><div class="row between"><b>' + esc(m.n) + '</b><span class="num muted">' + p.pct + ' %</span></div><div class="bar"><i class="d" style="width:' + p.pct + '%"></i></div><span class="small muted">' + p.rd + "/" + p.ls + " leçons lues · " + p.ms + "/" + p.qs + " questions maîtrisées</span></div>"; }).join("") + "</div>";
+}
+
+// ---------- événements ----------
+document.addEventListener("click", function (ev) {
+  var el = ev.target.closest("[data-a]");
+  if (!el) {
+    if (view.name === "read" && ev.target.closest("#readbody")) { var w = wordAt(ev.clientX, ev.clientY); if (w && w.length > 1) { var g = lookup(w); if (g) openSheet(glossCard(g, true)); else sheetUnknown(w); } }
+    return;
+  }
+  var a = el.getAttribute("data-a"), i = a.indexOf(":"), cmd = i < 0 ? a : a.slice(0, i), arg = i < 0 ? "" : a.slice(i + 1);
+  switch (cmd) {
+    case "tab": closeSheet(); go(arg); break;
+    case "daily": case "quick": case "review": case "speed": case "exam": launch(cmd); break;
+    case "again": if (lastKind && lastKind.kind) { var c2 = lastKind; if (c2.kind === "mod" || c2.kind === "case" || c2.kind === "mini") { startSession(Object.assign({}, c2, { ids: c2.ids })); } else launch(c2.kind); } break;
+    case "mquiz": { var ids = build({ n: 10, seed: "m" + arg + Date.now(), pool: PRACTICE.filter(function (id) { return ITEMS[id].m === arg && ITEMS[id].type === "qcm"; }), maxDue: 4 }); lastKind = { kind: "mod", title: "Quiz · " + MOD[arg].n, ids: ids }; startSession(lastKind); break; }
+    case "mod": go("pratique"); break;
+    case "case": { lastKind = { kind: "case", title: "Mise en situation", ids: ["c" + arg] }; startSession(lastKind); break; }
+    case "minquiz": { var l = F.lessons.filter(function (x) { return x.id === arg; })[0]; S.read[arg] = 1; persist(); var ids2 = build({ n: 5, seed: "mq" + arg + Date.now(), pool: PRACTICE.filter(function (id) { return ITEMS[id].m === l.m && ITEMS[id].type === "qcm"; }), maxDue: 2 }); lastKind = { kind: "mini", title: "Mini-quiz · " + l.t, ids: ids2 }; startSession(lastKind); break; }
+    case "ans": answer(+arg); break;
+    case "next": nextQ(); break;
+    case "quit": quitSession(); break;
+    case "lesson": view = { name: "read", id: arg }; render(); window.scrollTo(0, 0); break;
+    case "leave": view = { name: "tab", tab: tab }; if (tab === "home") { } render(); break;
+    case "finread": S.read[arg] = 1; persist(); toast("Lecture enregistrée."); view = { name: "tab", tab: tab }; render(); window.scrollTo(0, 0); break;
+    case "flt": flt = arg; render(); break;
+    case "gw": openSheet(glossCard(GL[+arg], true)); break;
+    case "mine": { var ix = S.words.indexOf(arg); if (ix >= 0) S.words.splice(ix, 1); else S.words.push(arg); persist(); var g3 = allGloss().filter(function (g) { return g[1] === arg; })[0]; if (g3 && $(".sheet")) { openSheet(glossCard(g3, true)); } if (view.name === "tab" && tab === "outils") { updDico(); var chip = document.querySelector('[data-a="dmine"]'); if (chip) chip.textContent = "Mes mots (" + S.words.length + ")"; } toast(ix >= 0 ? "Retiré de mes mots." : "Ajouté à mes mots."); break; }
+    case "sheetbg": if (ev.target === el) closeSheet(); break;
+    case "sheetclose": closeSheet(); break;
+    case "godico": closeSheet(); tool = "dico"; D.q = arg; D.lang = "all"; D.mine = false; go("outils"); break;
+    case "claude": askClaude(arg, "#claudeout"); break;
+    case "claude2": askClaude(arg, "#claudeout2"); break;
+    case "savecustom": if (lastAsk) { S.custom.push(lastAsk); S.words.push(lastAsk[1]); persist(); toast("Ajouté à mes mots."); closeSheet(); if (view.name === "tab" && tab === "outils") updDico(); } break;
+    case "tool": tool = arg; render(); break;
+    case "dl": D.lang = arg; render(); break;
+    case "dmine": D.mine = !D.mine; render(); break;
+    case "cm": cmode = arg; render(); break;
+    case "cdir": CALC.dir = arg; render(); break;
+    case "ck": calcKey(arg); break;
+  }
+});
+document.addEventListener("keydown", function (ev) { if ((ev.key === "Enter" || ev.key === " ") && ev.target.classList && ev.target.classList.contains("gw")) { ev.preventDefault(); ev.target.click(); } });
+document.addEventListener("input", function (ev) {
+  if (ev.target.id === "dq") { D.q = ev.target.value; updDico(); }
+  else if (ev.target.getAttribute && ev.target.getAttribute("data-calc")) updCalc();
+});
+window.addEventListener("hashchange", function () {
+  if (view.name !== "tab") return;
+  var h = location.hash.replace("#", ""), t = h === "accueil" ? "home" : h;
+  if (["home", "cours", "pratique", "outils", "progres"].indexOf(t) >= 0 && t !== tab) { tab = t; render(); }
+});
+(function init() {
+  var h = location.hash.replace("#", ""), t = h === "accueil" ? "home" : h;
+  if (["cours", "pratique", "outils", "progres"].indexOf(t) >= 0) { tab = t; view = { name: "tab", tab: t }; }
+  render();
+})();
+})();
+
+</script>
+
+</body>
+</html>
