@@ -7,6 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Folio">
 <meta name="theme-color" content="#14213D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzE0MjEzRCIvPjxwYXRoIGQ9Ik05NiAxNjhhMjQgMjQgMCAwIDEgMjQtMjRoODJsMzQgMzhoMTU2YTI0IDI0IDAgMCAxIDI0IDI0djI2SDk2eiIgZmlsbD0iI0U1Qjc3QSIvPjxwYXRoIGQ9Ik05NiAyMTRhMjQgMjQgMCAwIDEgMjQtMjRoMjcyYTI0IDI0IDAgMCAxIDI0IDI0djE1MmEyNCAyNCAwIDAgMS0yNCAyNEgxMjBhMjQgMjQgMCAwIDEtMjQtMjR6IiBmaWxsPSIjRkZGRkZGIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjk0IiByPSI2MiIgZmlsbD0iI0ZDQTMxMSIvPjx0ZXh0IHg9IjI1NiIgeT0iMzIyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iODgiIGZpbGw9IiMxNDIxM0QiPiQ8L3RleHQ+PC9zdmc+">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1274,5 +1276,8 @@ window.addEventListener("hashchange", function () {
 
 </script>
 
+<script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
+</script>
 </body>
 </html>
